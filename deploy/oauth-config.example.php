@@ -21,9 +21,10 @@ return [
     'client_secret' => 'YOUR_GITHUB_OAUTH_CLIENT_SECRET',
     'callback_url'  => 'https://verba.mwmworld.net/oauth/callback.php',
 
-    // The CMS only edits files in this repository. 'public_repo' is the narrowest
-    // scope that allows commits to it. Use 'repo' if the repository goes private.
-    'scope'         => 'public_repo',
+    // Scope of the token the CMS receives.
+    //   'repo'        — required while the repository is private (full repo access)
+    //   'public_repo' — narrower, but only works for a PUBLIC repository
+    'scope'         => 'repo',
 
     // Owner/name of the repository the CMS writes to. callback.php verifies that
     // the signed-in account can actually push here before handing over the token.

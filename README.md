@@ -66,6 +66,11 @@ OAuth App configured as:
 - Homepage URL: `https://verba.mwmworld.net`
 - Authorization callback URL: `https://verba.mwmworld.net/oauth/callback.php`
 
+The repository is private, so `scope` is `repo`. `public_repo` is narrower but
+only reaches public repositories, which is what made the CMS answer "you don't
+have access to the repository" — GitHub rejects `/repos/{owner}/{repo}` with 404
+for a private repo the token cannot see.
+
 The secret stays server-side through the whole flow; only the short-lived token
 reaches the browser. Until the config file exists, `/oauth/auth.php` returns a
 `503` explaining what is missing.
