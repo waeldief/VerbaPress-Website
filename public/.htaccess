@@ -5,10 +5,16 @@ Options -Indexes
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Nothing may frame the site, and this covers the legacy header too.
+  Header always set X-Frame-Options "DENY"
+  # Policy matches what the pages really use: Google Fonts for type, inline
+  # scripts for the language preview and theme switch, and unpkg + api.github.com
+  # for the Sveltia CMS panel at /admin.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com https://cdn.jsdelivr.net https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com https://cdn.jsdelivr.net data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://www.githubstatus.com https://unpkg.com https://cloudflareinsights.com data:; frame-src https://github.com; worker-src 'self' blob:; manifest-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests"
   # Static marketing site: it needs none of the powerful browser features, so
   # every one of them is switched off. fullscreen stays available to the site
   # itself, and nothing here is used by the /admin CMS panel.
-  Header always set Permissions-Policy "accelerometer=(), autoplay=(), browsing-topics=(), camera=(), display-capture=(), encrypted-media=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), sync-xhr=(), usb=(), xr-spatial-tracking=()"
+  Header always set Permissions-Policy "accelerometer=(), autoplay=(), camera=(), display-capture=(), encrypted-media=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(self), publickey-credentials-get=(), screen-wake-lock=(), sync-xhr=(), usb=(), xr-spatial-tracking=()"
   <FilesMatch "^(config\.yml)$">
     Header set X-Robots-Tag "noindex, nofollow"
   </FilesMatch>
