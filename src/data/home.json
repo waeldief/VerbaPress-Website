@@ -1,11 +1,17 @@
 {
   "hero": {
-    "badge": "VerbaPress 1.0 · WordPress Multilingual + Add-Ons",
+    "badge": "VerbaPress 1.0 · WordPress Multi-Languages + Add-Ons",
     "titleLead": "The Simplest Way to Build a",
-    "titleAccent": "Multilingual WordPress Site",
+    "titleAccent": "Multi-Languages WordPress Site",
     "subtitle": "Translate posts, menus, themes, and WooCommerce catalogs effortlessly inside WordPress. Fast native architecture, automatic hreflang SEO, full RTL support, and modular add-ons you only install when you need them.",
-    "primaryCta": { "label": "Get VerbaPress", "href": "/pricing/" },
-    "secondaryCta": { "label": "Explore Add-Ons", "href": "/addons/" },
+    "primaryCta": {
+      "label": "Get VerbaPress",
+      "href": "/pricing/"
+    },
+    "secondaryCta": {
+      "label": "Explore Add-Ons",
+      "href": "/addons/"
+    },
     "highlights": [
       "Zero table bloat",
       "Full RTL & 90+ locales",
@@ -14,13 +20,32 @@
   },
   "compatibleWith": {
     "label": "Designed to work seamlessly with",
-    "items": ["Gutenberg", "WooCommerce", "Elementor", "Rank Math", "Yoast SEO", "WP-CLI"]
+    "items": [
+      "Gutenberg",
+      "WooCommerce",
+      "Elementor",
+      "Rank Math",
+      "Yoast SEO",
+      "WP-CLI"
+    ]
   },
   "trustStats": [
-    { "value": "< 12 KB", "label": "Frontend asset footprint" },
-    { "value": "90+", "label": "Locales & RTL profiles" },
-    { "value": "100%", "label": "Local DB ownership" },
-    { "value": "6+", "label": "Modular Add-Ons" }
+    {
+      "value": "< 12 KB",
+      "label": "Frontend asset footprint"
+    },
+    {
+      "value": "90+",
+      "label": "Locales & RTL profiles"
+    },
+    {
+      "value": "100%",
+      "label": "Local DB ownership"
+    },
+    {
+      "value": "6+",
+      "label": "Modular Add-Ons"
+    }
   ],
   "previewLanguages": [
     {
@@ -180,11 +205,31 @@
     "title": "Designed differently from legacy multilingual plugins.",
     "subtitle": "A clean modern core paired with optional add-ons—so you never pay a performance tax for features you don't use.",
     "rows": [
-      { "feature": "Featherweight core footprint", "verbapress": "Yes (< 12 KB)", "legacy": "Heavy" },
-      { "feature": "True RTL & locale font switching", "verbapress": "Built-in", "legacy": "Partial" },
-      { "feature": "Zero vendor lock-in (DB ownership)", "verbapress": "100% Local", "legacy": "Cloud / Mixed" },
-      { "feature": "Modular add-on marketplace", "verbapress": "Pay for what you use", "legacy": "Bundled bloat" },
-      { "feature": "Automatic hreflang & slug SEO", "verbapress": "Included", "legacy": "Add-on / Paid" }
+      {
+        "feature": "Featherweight core footprint",
+        "verbapress": "Yes (< 12 KB)",
+        "legacy": "Heavy"
+      },
+      {
+        "feature": "True RTL & locale font switching",
+        "verbapress": "Built-in",
+        "legacy": "Partial"
+      },
+      {
+        "feature": "Zero vendor lock-in (DB ownership)",
+        "verbapress": "100% Local",
+        "legacy": "Cloud / Mixed"
+      },
+      {
+        "feature": "Modular add-on marketplace",
+        "verbapress": "Pay for what you use",
+        "legacy": "Bundled bloat"
+      },
+      {
+        "feature": "Automatic hreflang & slug SEO",
+        "verbapress": "Included",
+        "legacy": "Add-on / Paid"
+      }
     ]
   },
   "testimonials": {
@@ -212,7 +257,13 @@
     "eyebrow": "Ready to Launch Worldwide?",
     "title": "Build a faster multilingual WordPress site today.",
     "subtitle": "Explore transparent licensing, browse the modular Add-Ons marketplace, and keep full control over every language you publish.",
-    "primaryCta": { "label": "View Pricing", "href": "/pricing/" },
-    "secondaryCta": { "label": "Read Quick Start", "href": "/docs/#quickstart" }
+    "primaryCta": {
+      "label": "View Pricing",
+      "href": "/pricing/"
+    },
+    "secondaryCta": {
+      "label": "Read Quick Start",
+      "href": "/docs/#quickstart"
+    }
   }
 }
