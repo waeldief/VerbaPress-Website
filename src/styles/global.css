@@ -678,9 +678,10 @@ h1, h2, h3, h4 {
 .compat-inner {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 20px;
   flex-wrap: wrap;
+  margin-bottom: 20px;
 }
 
 .compat-label {
@@ -689,19 +690,66 @@ h1, h2, h3, h4 {
   color: var(--muted);
 }
 
+/* Infinite logo marquee: the track carries the list twice and slides exactly
+   half its width, so copy two lands where copy one started and it loops with
+   no visible seam. */
+.compat-marquee {
+  position: relative;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.compat-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: compat-scroll 55s linear infinite;
+}
+
+.compat-marquee:hover .compat-track,
+.compat-marquee:focus-within .compat-track {
+  animation-play-state: paused;
+}
+
+@keyframes compat-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+
 .compat-list {
   display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
   align-items: center;
+  gap: 44px;
+  /* trailing gap matches the inner gap so both halves are the same width */
+  padding: 0 44px 0 0;
+  margin: 0;
+  list-style: none;
 }
 
 .compat-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
   font-family: var(--font-display);
   font-size: 15px;
   font-weight: 700;
   color: var(--text-secondary);
-  opacity: 0.78;
+  opacity: 0.82;
+}
+
+.compat-logo {
+  display: block;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .compat-track { animation: none; }
+  .compat-marquee { overflow-x: auto; }
 }
 
 /* Grids & Airy Cards */

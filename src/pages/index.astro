@@ -84,9 +84,30 @@ const icons: Record<string, string> = {
   <section class="compat-band" aria-label="Ecosystem compatibility">
     <div class="container compat-inner">
       <span class="compat-label">{home.compatibleWith.label}</span>
-      <div class="compat-list">
-        {home.compatibleWith.items.map((name) => (
-          <span class="compat-item">{name}</span>
+    </div>
+    {/* The track holds the list twice: the animation slides exactly half its
+        width, so the second copy lands where the first began and it loops
+        without a seam. Only the first copy is exposed to assistive tech. */}
+    <div class="compat-marquee">
+      <div class="compat-track">
+        {[0, 1].map((copy) => (
+          <ul class="compat-list" aria-hidden={copy === 1} data-marquee-copy={copy}>
+            {home.compatibleWith.items.map((item) => (
+              <li class="compat-item">
+                {item.logo && (
+                  <img
+                    class="compat-logo"
+                    src={item.logo}
+                    alt=""
+                    width="26"
+                    height="26"
+                    decoding="async"
+                  />
+                )}
+                <span class="compat-name">{item.name}</span>
+              </li>
+            ))}
+          </ul>
         ))}
       </div>
     </div>

@@ -21,12 +21,28 @@
   "compatibleWith": {
     "label": "Designed to work seamlessly with",
     "items": [
-      "Gutenberg",
-      "WooCommerce",
-      "Elementor",
-      "Rank Math",
-      "Yoast SEO",
-      "WP-CLI"
+      { "name": "Gutenberg", "logo": "/compat/gutenberg.svg" },
+      { "name": "WooCommerce", "logo": "/compat/woocommerce.svg" },
+      { "name": "Elementor", "logo": "/compat/elementor.svg" },
+      { "name": "Yoast SEO", "logo": "/compat/yoast-seo.svg" },
+      { "name": "Rank Math", "logo": "/compat/rank-math.svg" },
+      { "name": "Contact Form 7", "logo": "/compat/contact-form-7.svg" },
+      { "name": "WPForms", "logo": "/compat/wpforms.png" },
+      { "name": "Wordfence", "logo": "/compat/wordfence.svg" },
+      { "name": "Advanced Custom Fields", "logo": "/compat/acf.svg" },
+      { "name": "BuddyPress", "logo": "/compat/buddypress.svg" },
+      { "name": "bbPress", "logo": "/compat/bbpress.svg" },
+      { "name": "LiteSpeed Cache", "logo": "/compat/litespeed-cache.png" },
+      { "name": "W3 Total Cache", "logo": "/compat/w3-total-cache.png" },
+      { "name": "UpdraftPlus", "logo": "/compat/updraftplus.png" },
+      { "name": "Really Simple SSL", "logo": "/compat/really-simple-ssl.png" },
+      { "name": "Duplicate Post", "logo": "/compat/duplicate-post.png" },
+      { "name": "All-in-One WP Migration", "logo": "/compat/all-in-one-wp-migration.png" },
+      { "name": "WP-CLI", "logo": "/compat/wp-cli.svg" },
+      { "name": "Astra", "logo": "/compat/astra.svg" },
+      { "name": "GeneratePress", "logo": "/compat/generatepress.svg" },
+      { "name": "Blocksy", "logo": "/compat/blocksy.svg" },
+      { "name": "Storefront", "logo": "/compat/storefront.svg" }
     ]
   },
   "trustStats": [
