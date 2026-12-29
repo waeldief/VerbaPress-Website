@@ -720,9 +720,9 @@ h1, h2, h3, h4 {
 .compat-list {
   display: flex;
   align-items: center;
-  gap: 44px;
+  gap: 56px;
   /* trailing gap matches the inner gap so both halves are the same width */
-  padding: 0 44px 0 0;
+  padding: 0 56px 0 0;
   margin: 0;
   list-style: none;
 }
@@ -739,7 +739,7 @@ h1, h2, h3, h4 {
 .compat-logo {
   display: block;
   flex: none;
-  height: 34px;
+  height: 44px;
   width: auto;
 }
 

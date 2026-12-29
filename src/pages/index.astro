@@ -2,8 +2,25 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import home from '../data/home.json';
 import addons from '../data/addons.json';
+import { createHash } from 'node:crypto';
+import { readFileSync, existsSync } from 'node:fs';
+import { join } from 'node:path';
+
+// Logos are served with a long cache header, and Cloudflare keeps its own copy,
+// so a replaced logo would keep showing the old file. Hanging a content hash on
+// the URL makes a new file a new URL and the edge picks it up at once.
+const publicDir = join(process.cwd(), 'public');
+const versioned = (path: string | undefined) => {
+  if (!path) return path;
+  const file = join(publicDir, path.replace(/^\//, ''));
+  if (!existsSync(file)) return path;
+  const hash = createHash('sha1').update(readFileSync(file)).digest('hex').slice(0, 8);
+  return `${path}?v=${hash}`;
+};
 
 const initialLang = home.previewLanguages[0];
+// An entry with no logo image is left out of the strip entirely.
+const compatItems = home.compatibleWith.items.filter((item) => Boolean(item.logo));
 const icons: Record<string, string> = {
   speed: '<path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/>',
   seo: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
@@ -85,20 +102,21 @@ const icons: Record<string, string> = {
     <div class="container compat-inner">
       <span class="compat-label">{home.compatibleWith.label}</span>
     </div>
-    {/* The track holds the list twice: the animation slides exactly half its
-        width, so the second copy lands where the first began and it loops
-        without a seam. Only the first copy is exposed to assistive tech. */}
+    {/* Only items that actually ship a logo image, and the list is rendered
+        twice: the animation slides exactly half the track width, so the second
+        copy lands where the first began and the loop has no seam. Only the
+        first copy is exposed to assistive tech. */}
     <div class="compat-marquee">
       <div class="compat-track">
         {[0, 1].map((copy) => (
           <ul class="compat-list" aria-hidden={copy === 1} data-marquee-copy={copy}>
-            {home.compatibleWith.items.map((item) => (
+            {compatItems.map((item) => (
               <li class="compat-item">
                 {item.logo && (
                   <img
                     class="compat-logo"
                     data-variant="light"
-                    src={item.logo}
+                    src={versioned(item.logo)}
                     alt={item.name}
                     decoding="async"
                   />
@@ -107,7 +125,7 @@ const icons: Record<string, string> = {
                   <img
                     class="compat-logo"
                     data-variant="dark"
-                    src={item.logoDark}
+                    src={versioned(item.logoDark)}
                     alt=""
                     aria-hidden="true"
                     decoding="async"
