@@ -1,0 +1,5 @@
+# Staging site — keep crawlers out entirely.
+# noindex is also sent as an HTTP header (X-Robots-Tag) so a page cannot be
+# indexed even if a crawler reads the Disallow as "no information".
+User-agent: *
+Disallow: /

@@ -21,6 +21,9 @@ const {
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {/* Staging: keep search engines out. Removing this line is what makes the
+        site indexable again — the same rule is also sent as X-Robots-Tag. */}
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
     <link rel="icon" type="image/svg+xml" href="/brand/verbapress-icon-dark.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
