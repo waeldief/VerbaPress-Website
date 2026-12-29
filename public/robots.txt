@@ -1,5 +1,16 @@
 # Staging site — keep crawlers out entirely.
-# noindex is also sent as an HTTP header (X-Robots-Tag) so a page cannot be
-# indexed even if a crawler reads the Disallow as "no information".
+#
+# Cloudflare's "Managed robots.txt" prepends its own block to this file on the
+# way out, and that block carries:
+#     User-agent: *
+#     Allow: /
+# A crawler merges both `*` groups and, on a tie, Allow wins — which would
+# cancel a bare "Disallow: /". "Disallow: /*" is one character longer, so it is
+# the more specific rule and takes precedence whatever the prepended block says.
+#
+# noindex is also sent as an HTTP header (X-Robots-Tag) on every response, which
+# is what keeps an already-linked URL out of an index even if a crawler ignores
+# this file.
 User-agent: *
 Disallow: /
+Disallow: /*
