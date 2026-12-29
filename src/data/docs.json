@@ -13,7 +13,7 @@
       "id": "requirements",
       "badge": "SPECS",
       "title": "System Requirements",
-      "body": "WordPress 6.4+ · PHP 8.1+ · MySQL 8.0+ or MariaDB 10.6+ · Compatible with Gutenberg, classic themes, and block themes."
+      "body": "WordPress 6.4+ · PHP 8.3+ · MySQL 8.0+ or MariaDB 10.6+ · Compatible with Gutenberg, classic themes, and block themes."
     },
     {
       "id": "hooks",
