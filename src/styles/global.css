@@ -734,18 +734,15 @@ h1, h2, h3, h4 {
   flex: none;
 }
 
-/* Each lockup is a complete logo (mark + wordmark) at a fixed height, so the
-   row keeps one optical size and every image keeps its own ratio. */
+/* Brand artwork only, no label: one fixed height so the row keeps a single
+   optical size, width: auto so each logo keeps its own ratio. The brand name
+   rides along as the img title/alt. */
 .compat-logo {
   display: block;
   flex: none;
-  height: 44px;
+  height: 60px;
   width: auto;
 }
-
-.compat-logo[data-variant="dark"] { display: none; }
-:root[data-theme="dark"] .compat-logo[data-variant="light"] { display: none; }
-:root[data-theme="dark"] .compat-logo[data-variant="dark"] { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
   .compat-track { animation: none; }

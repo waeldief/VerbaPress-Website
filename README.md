@@ -94,20 +94,13 @@ the merged `.htaccess`.
 
 ## Compatibility strip logos
 
-`src/data/home.json` → `compatibleWith.items` holds one entry per brand, with a
-light and a dark logo path. The logos are complete lockups: the brand mark plus
-the wordmark in one SVG, fixed at 40 units tall so the strip keeps a single
-optical size while each logo keeps its own ratio.
+`src/data/home.json` → `compatibleWith.items` holds one entry per brand: a name
+and a logo path. The strip shows the artwork at a fixed 60px height, keeps each
+logo's own ratio, and puts the name in the image `title` (and `alt`) instead of
+beside it. An entry with no logo is not rendered.
 
-They are generated, not hand-drawn. `public/compat/icons/` holds the marks
-(official plugin icons from the WordPress.org asset directory, monograms where
-no icon exists) and:
-
-```bash
-node tools/build-compat-logos.mjs
-```
-
-pairs each mark with its name and writes `public/compat/<slug>.svg` and
-`<slug>-dark.svg`. The mark is inlined as a data URI because an SVG loaded
-through `<img>` may not fetch external files. To use an official logo instead,
-replace the two files for that slug — nothing else changes.
+Logos live in `public/compat/icons/` as the brand marks, taken from the
+WordPress.org plugin asset directory where the plugin publishes an icon and as
+a plain monogram otherwise. Each URL is served with a content hash
+(`?v=…`) because `public/compat/` carries a long cache header and a replaced
+file would otherwise keep showing the old copy behind Cloudflare.

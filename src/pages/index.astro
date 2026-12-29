@@ -115,19 +115,9 @@ const icons: Record<string, string> = {
                 {item.logo && (
                   <img
                     class="compat-logo"
-                    data-variant="light"
                     src={versioned(item.logo)}
                     alt={item.name}
-                    decoding="async"
-                  />
-                )}
-                {item.logoDark && (
-                  <img
-                    class="compat-logo"
-                    data-variant="dark"
-                    src={versioned(item.logoDark)}
-                    alt=""
-                    aria-hidden="true"
+                    title={item.name}
                     decoding="async"
                   />
                 )}

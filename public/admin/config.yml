@@ -126,9 +126,8 @@ collections:
                 widget: list
                 summary: "{{fields.name}}"
                 fields:
-                  - { label: Name, name: name, widget: string }
-                  - { label: Full logo — light theme, name: logo, widget: image, required: false }
-                  - { label: Full logo — dark theme, name: logoDark, widget: image, required: false }
+                  - { label: Name (shown as the logo tooltip), name: name, widget: string }
+                  - { label: Logo image, name: logo, widget: image, required: false }
           - name: trustStats
             label: Trust Stats
             widget: list
