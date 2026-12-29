@@ -730,22 +730,22 @@ h1, h2, h3, h4 {
 .compat-item {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   white-space: nowrap;
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text-secondary);
-  opacity: 0.82;
+  flex: none;
 }
 
+/* Each lockup is a complete logo (mark + wordmark) at a fixed height, so the
+   row keeps one optical size and every image keeps its own ratio. */
 .compat-logo {
   display: block;
   flex: none;
-  width: 26px;
-  height: 26px;
-  object-fit: contain;
+  height: 34px;
+  width: auto;
 }
+
+.compat-logo[data-variant="dark"] { display: none; }
+:root[data-theme="dark"] .compat-logo[data-variant="light"] { display: none; }
+:root[data-theme="dark"] .compat-logo[data-variant="dark"] { display: block; }
 
 @media (prefers-reduced-motion: reduce) {
   .compat-track { animation: none; }

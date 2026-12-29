@@ -21,28 +21,116 @@
   "compatibleWith": {
     "label": "Designed to work seamlessly with",
     "items": [
-      { "name": "Gutenberg", "logo": "/compat/gutenberg.svg" },
-      { "name": "WooCommerce", "logo": "/compat/woocommerce.svg" },
-      { "name": "Elementor", "logo": "/compat/elementor.svg" },
-      { "name": "Yoast SEO", "logo": "/compat/yoast-seo.svg" },
-      { "name": "Rank Math", "logo": "/compat/rank-math.svg" },
-      { "name": "Contact Form 7", "logo": "/compat/contact-form-7.svg" },
-      { "name": "WPForms", "logo": "/compat/wpforms.png" },
-      { "name": "Wordfence", "logo": "/compat/wordfence.svg" },
-      { "name": "Advanced Custom Fields", "logo": "/compat/acf.svg" },
-      { "name": "BuddyPress", "logo": "/compat/buddypress.svg" },
-      { "name": "bbPress", "logo": "/compat/bbpress.svg" },
-      { "name": "LiteSpeed Cache", "logo": "/compat/litespeed-cache.png" },
-      { "name": "W3 Total Cache", "logo": "/compat/w3-total-cache.png" },
-      { "name": "UpdraftPlus", "logo": "/compat/updraftplus.png" },
-      { "name": "Really Simple SSL", "logo": "/compat/really-simple-ssl.png" },
-      { "name": "Duplicate Post", "logo": "/compat/duplicate-post.png" },
-      { "name": "All-in-One WP Migration", "logo": "/compat/all-in-one-wp-migration.png" },
-      { "name": "WP-CLI", "logo": "/compat/wp-cli.svg" },
-      { "name": "Astra", "logo": "/compat/astra.svg" },
-      { "name": "GeneratePress", "logo": "/compat/generatepress.svg" },
-      { "name": "Blocksy", "logo": "/compat/blocksy.svg" },
-      { "name": "Storefront", "logo": "/compat/storefront.svg" }
+      {
+        "name": "Gutenberg",
+        "logo": "/compat/gutenberg.svg",
+        "logoDark": "/compat/gutenberg-dark.svg"
+      },
+      {
+        "name": "WooCommerce",
+        "logo": "/compat/woocommerce.svg",
+        "logoDark": "/compat/woocommerce-dark.svg"
+      },
+      {
+        "name": "Elementor",
+        "logo": "/compat/elementor.svg",
+        "logoDark": "/compat/elementor-dark.svg"
+      },
+      {
+        "name": "Yoast SEO",
+        "logo": "/compat/yoast-seo.svg",
+        "logoDark": "/compat/yoast-seo-dark.svg"
+      },
+      {
+        "name": "Rank Math",
+        "logo": "/compat/rank-math.svg",
+        "logoDark": "/compat/rank-math-dark.svg"
+      },
+      {
+        "name": "Contact Form 7",
+        "logo": "/compat/contact-form-7.svg",
+        "logoDark": "/compat/contact-form-7-dark.svg"
+      },
+      {
+        "name": "WPForms",
+        "logo": "/compat/wpforms.svg",
+        "logoDark": "/compat/wpforms-dark.svg"
+      },
+      {
+        "name": "Wordfence",
+        "logo": "/compat/wordfence.svg",
+        "logoDark": "/compat/wordfence-dark.svg"
+      },
+      {
+        "name": "Advanced Custom Fields",
+        "logo": "/compat/acf.svg",
+        "logoDark": "/compat/acf-dark.svg"
+      },
+      {
+        "name": "BuddyPress",
+        "logo": "/compat/buddypress.svg",
+        "logoDark": "/compat/buddypress-dark.svg"
+      },
+      {
+        "name": "bbPress",
+        "logo": "/compat/bbpress.svg",
+        "logoDark": "/compat/bbpress-dark.svg"
+      },
+      {
+        "name": "LiteSpeed Cache",
+        "logo": "/compat/litespeed-cache.svg",
+        "logoDark": "/compat/litespeed-cache-dark.svg"
+      },
+      {
+        "name": "W3 Total Cache",
+        "logo": "/compat/w3-total-cache.svg",
+        "logoDark": "/compat/w3-total-cache-dark.svg"
+      },
+      {
+        "name": "UpdraftPlus",
+        "logo": "/compat/updraftplus.svg",
+        "logoDark": "/compat/updraftplus-dark.svg"
+      },
+      {
+        "name": "Really Simple SSL",
+        "logo": "/compat/really-simple-ssl.svg",
+        "logoDark": "/compat/really-simple-ssl-dark.svg"
+      },
+      {
+        "name": "Duplicate Post",
+        "logo": "/compat/duplicate-post.svg",
+        "logoDark": "/compat/duplicate-post-dark.svg"
+      },
+      {
+        "name": "All-in-One WP Migration",
+        "logo": "/compat/all-in-one-wp-migration.svg",
+        "logoDark": "/compat/all-in-one-wp-migration-dark.svg"
+      },
+      {
+        "name": "WP-CLI",
+        "logo": "/compat/wp-cli.svg",
+        "logoDark": "/compat/wp-cli-dark.svg"
+      },
+      {
+        "name": "Astra",
+        "logo": "/compat/astra.svg",
+        "logoDark": "/compat/astra-dark.svg"
+      },
+      {
+        "name": "GeneratePress",
+        "logo": "/compat/generatepress.svg",
+        "logoDark": "/compat/generatepress-dark.svg"
+      },
+      {
+        "name": "Blocksy",
+        "logo": "/compat/blocksy.svg",
+        "logoDark": "/compat/blocksy-dark.svg"
+      },
+      {
+        "name": "Storefront",
+        "logo": "/compat/storefront.svg",
+        "logoDark": "/compat/storefront-dark.svg"
+      }
     ]
   },
   "trustStats": [

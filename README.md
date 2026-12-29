@@ -91,3 +91,23 @@ the merged `.htaccess`.
   outside the repo.
 - Do not delete `/Docs/` or `index.php` on the host; they belong to other apps
   running in the same document root.
+
+## Compatibility strip logos
+
+`src/data/home.json` → `compatibleWith.items` holds one entry per brand, with a
+light and a dark logo path. The logos are complete lockups: the brand mark plus
+the wordmark in one SVG, fixed at 40 units tall so the strip keeps a single
+optical size while each logo keeps its own ratio.
+
+They are generated, not hand-drawn. `public/compat/icons/` holds the marks
+(official plugin icons from the WordPress.org asset directory, monograms where
+no icon exists) and:
+
+```bash
+node tools/build-compat-logos.mjs
+```
+
+pairs each mark with its name and writes `public/compat/<slug>.svg` and
+`<slug>-dark.svg`. The mark is inlined as a data URI because an SVG loaded
+through `<img>` may not fetch external files. To use an official logo instead,
+replace the two files for that slug — nothing else changes.
