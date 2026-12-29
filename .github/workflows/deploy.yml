@@ -1,0 +1,50 @@
+name: Deploy to cPanel
+
+# Every CMS "Save" commits to main, which triggers this: build the Astro site and
+# copy dist/ to the cPanel host over FTP. That is what makes an edit appear on
+# https://verba.mwmworld.net without anyone touching a terminal.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cpanel
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Upload dist/ over FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/
+          # Login root is the account home; the site lives in this subfolder.
+          server-dir: /verba.mwmworld.net/
+          # The host keeps cPanel PHP directives in the live .htaccess. Uploading
+          # dist/.htaccess would overwrite them, so it is excluded on purpose.
+          exclude: |
+            **/.htaccess
+            **/.gitkeep
+          # Never mirror-delete: /Docs/, index.php, php.ini and .user.ini belong
+          # to other apps in the same document root.
+          dangerous-clean-slate: false
