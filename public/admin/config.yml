@@ -1,0 +1,305 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms/schema/sveltia-cms.json
+
+# Backend configuration:
+# - Locally (Chrome/Edge at http://127.0.0.1:4321/admin/), click "Work with Local Repository"
+#   and pick the verbapress-site project folder to edit files directly on disk.
+# - For online editing via GitHub, replace YOUR_GITHUB_USER/YOUR_REPO below with your real repo.
+backend:
+  name: github
+  repo: YOUR_GITHUB_USER/YOUR_REPO
+  branch: main
+
+site_url: https://verbapress.example
+display_url: https://verbapress.example
+logo_url: /brand/verbapress-icon-dark.svg
+
+# Uploaded images live in public/images/ and are served at /images/...
+media_folder: public/images
+public_folder: /images
+
+collections:
+  - name: site_content
+    label: Site Content
+    files:
+      - name: site
+        label: Site Settings, Menu & Footer
+        file: src/data/site.json
+        format: json
+        fields:
+          - { label: Site Name, name: name, widget: string }
+          - { label: Tagline, name: tagline, widget: string }
+          - { label: Default Description, name: description, widget: text }
+          - { label: Plugin Version, name: version, widget: string }
+          - name: nav
+            label: Top Navigation Menu
+            widget: list
+            summary: "{{fields.label}} → {{fields.href}}"
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: URL, name: href, widget: string }
+          - name: navCta
+            label: Header CTA Button
+            widget: object
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: URL, name: href, widget: string }
+          - name: footer
+            label: Global Footer
+            widget: object
+            fields:
+              - name: bio
+                label: Bio / About Brand Credit
+                widget: object
+                fields:
+                  - { label: Heading, name: heading, widget: string }
+                  - { label: Description, name: text, widget: text }
+                  - { label: Brand Credit Line, name: credit, widget: string }
+              - name: subscribe
+                label: Subscribe Form
+                widget: object
+                fields:
+                  - { label: Heading, name: heading, widget: string }
+                  - { label: Subtitle, name: text, widget: text }
+                  - { label: Input Placeholder, name: placeholder, widget: string }
+                  - { label: Button Label, name: buttonLabel, widget: string }
+                  - { label: Success Message, name: successMessage, widget: string }
+                  - { label: Privacy Note, name: privacyNote, widget: string }
+              - name: columns
+                label: Useful Link Columns
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Column Title, name: title, widget: string }
+                  - name: links
+                    label: Links
+                    widget: list
+                    summary: "{{fields.label}}"
+                    fields:
+                      - { label: Label, name: label, widget: string }
+                      - { label: URL, name: href, widget: string }
+              - name: socials
+                label: Social Links
+                widget: list
+                summary: "{{fields.label}}"
+                fields:
+                  - { label: Label, name: label, widget: string }
+                  - { label: URL, name: href, widget: string }
+              - { label: Copyright Text, name: copyright, widget: string }
+
+      - name: home
+        label: Home Page
+        file: src/data/home.json
+        format: json
+        fields:
+          - name: hero
+            label: Hero Section
+            widget: object
+            fields:
+              - { label: Top Badge, name: badge, widget: string }
+              - { label: Headline Lead, name: titleLead, widget: string }
+              - { label: Headline Accent, name: titleAccent, widget: string }
+              - { label: Subtitle, name: subtitle, widget: text }
+              - name: primaryCta
+                label: Primary Button
+                widget: object
+                fields:
+                  - { label: Label, name: label, widget: string }
+                  - { label: URL, name: href, widget: string }
+              - name: secondaryCta
+                label: Secondary Button
+                widget: object
+                fields:
+                  - { label: Label, name: label, widget: string }
+                  - { label: URL, name: href, widget: string }
+              - { label: Highlight Bullets, name: highlights, widget: list, field: { label: Item, name: item, widget: string } }
+          - name: compatibleWith
+            label: Compatibility Strip
+            widget: object
+            fields:
+              - { label: Label, name: label, widget: string }
+              - { label: Plugins / Tools, name: items, widget: list, field: { label: Name, name: name, widget: string } }
+          - name: trustStats
+            label: Trust Stats
+            widget: list
+            summary: "{{fields.value}} — {{fields.label}}"
+            fields:
+              - { label: Value, name: value, widget: string }
+              - { label: Label, name: label, widget: string }
+          - name: previewLanguages
+            label: Hero Interactive Language Preview
+            widget: list
+            summary: "{{fields.code}} · {{fields.label}}"
+            fields:
+              - { label: Code, name: code, widget: string }
+              - { label: Label, name: label, widget: string }
+              - { label: Direction, name: dir, widget: select, options: ["ltr", "rtl"] }
+              - { label: Mock URL, name: url, widget: string }
+              - { label: Status Tag, name: tag, widget: string }
+              - { label: Headline, name: headline, widget: string }
+              - { label: Body, name: body, widget: text }
+              - { label: Button Label, name: button, widget: string }
+          - name: featuresSection
+            label: Core Features Section
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Title, name: title, widget: string }
+              - { label: Subtitle, name: subtitle, widget: text }
+              - name: items
+                label: Feature Cards
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Icon, name: icon, widget: select, options: ["speed", "seo", "rtl", "editor", "url", "data"] }
+                  - { label: Title, name: title, widget: string }
+                  - { label: Description, name: description, widget: text }
+          - name: useCases
+            label: Use Cases Section
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Title, name: title, widget: string }
+              - { label: Subtitle, name: subtitle, widget: text }
+              - name: items
+                label: Use Case Cards
+                widget: list
+                summary: "{{fields.title}}"
+                fields:
+                  - { label: Badge, name: badge, widget: string }
+                  - { label: Title, name: title, widget: string }
+                  - { label: Description, name: description, widget: text }
+          - name: showcase
+            label: Alternating Showcase Blocks
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Title, name: title, widget: string }
+              - { label: Description, name: description, widget: text }
+              - { label: Bullets, name: bullets, widget: list, field: { label: Bullet, name: bullet, widget: string } }
+              - { label: Code Panel Header, name: codeLabel, widget: string }
+              - { label: Code Snippet, name: code, widget: text }
+          - name: steps
+            label: Setup Steps
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Title, name: title, widget: string }
+              - name: items
+                label: Steps
+                widget: list
+                summary: "{{fields.step}} · {{fields.title}}"
+                fields:
+                  - { label: Step Number, name: step, widget: string }
+                  - { label: Title, name: title, widget: string }
+                  - { label: Description, name: description, widget: text }
+          - name: comparison
+            label: Comparison Table
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Title, name: title, widget: string }
+              - { label: Subtitle, name: subtitle, widget: text }
+              - name: rows
+                label: Rows
+                widget: list
+                summary: "{{fields.feature}}"
+                fields:
+                  - { label: Feature, name: feature, widget: string }
+                  - { label: VerbaPress, name: verbapress, widget: string }
+                  - { label: Legacy Plugins, name: legacy, widget: string }
+          - name: testimonials
+            label: Testimonials
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Title, name: title, widget: string }
+              - name: items
+                label: Quotes
+                widget: list
+                summary: "{{fields.author}}"
+                fields:
+                  - { label: Quote, name: quote, widget: text }
+                  - { label: Author, name: author, widget: string }
+                  - { label: Role / Note, name: role, widget: string }
+          - name: ctaBanner
+            label: Final CTA Banner
+            widget: object
+            fields:
+              - { label: Eyebrow, name: eyebrow, widget: string }
+              - { label: Title, name: title, widget: string }
+              - { label: Subtitle, name: subtitle, widget: text }
+              - name: primaryCta
+                label: Primary Button
+                widget: object
+                fields:
+                  - { label: Label, name: label, widget: string }
+                  - { label: URL, name: href, widget: string }
+              - name: secondaryCta
+                label: Secondary Button
+                widget: object
+                fields:
+                  - { label: Label, name: label, widget: string }
+                  - { label: URL, name: href, widget: string }
+
+      - name: addons
+        label: Add-Ons Marketplace
+        file: src/data/addons.json
+        format: json
+        fields:
+          - { label: Eyebrow, name: eyebrow, widget: string }
+          - { label: Title, name: title, widget: string }
+          - { label: Subtitle, name: subtitle, widget: text }
+          - name: items
+            label: Add-Ons
+            widget: list
+            summary: "{{fields.name}} — {{fields.price}}"
+            fields:
+              - { label: Slug, name: slug, widget: string }
+              - { label: Badge Text, name: badge, widget: string }
+              - { label: Category, name: category, widget: string }
+              - { label: Name, name: name, widget: string }
+              - { label: Price, name: price, widget: string }
+              - { label: Status Pill, name: status, widget: string }
+              - { label: Summary, name: summary, widget: text }
+              - { label: Optional Image, name: image, widget: image, required: false }
+
+      - name: pricing
+        label: Pricing Page
+        file: src/data/pricing.json
+        format: json
+        fields:
+          - { label: Eyebrow, name: eyebrow, widget: string }
+          - { label: Title, name: title, widget: string }
+          - { label: Subtitle, name: subtitle, widget: text }
+          - name: plans
+            label: Pricing Plans
+            widget: list
+            summary: "{{fields.name}} ({{fields.price}})"
+            fields:
+              - { label: Plan Name, name: name, widget: string }
+              - { label: Price, name: price, widget: string }
+              - { label: Billing Period, name: period, widget: string }
+              - { label: Description, name: desc, widget: text }
+              - { label: Features, name: features, widget: list, field: { label: Feature, name: feature, widget: string } }
+              - { label: Button Label, name: cta, widget: string }
+              - { label: Button URL, name: href, widget: string }
+              - { label: Highlight as Popular, name: featured, widget: boolean, default: false }
+
+      - name: docs
+        label: Docs Page
+        file: src/data/docs.json
+        format: json
+        fields:
+          - { label: Eyebrow, name: eyebrow, widget: string }
+          - { label: Title, name: title, widget: string }
+          - { label: Subtitle, name: subtitle, widget: text }
+          - name: sections
+            label: Documentation Sections
+            widget: list
+            summary: "{{fields.badge}} · {{fields.title}}"
+            fields:
+              - { label: Anchor ID, name: id, widget: string }
+              - { label: Badge, name: badge, widget: string }
+              - { label: Title, name: title, widget: string }
+              - { label: Content, name: body, widget: text }

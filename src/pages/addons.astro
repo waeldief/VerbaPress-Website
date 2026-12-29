@@ -1,0 +1,65 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import addons from '../data/addons.json';
+
+const categories = ['All', ...new Set(addons.items.map((a) => a.category))];
+---
+<BaseLayout title="Add-Ons Marketplace — VerbaPress">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">{addons.eyebrow}</span>
+      <h1 class="section-title">{addons.title}</h1>
+      <p class="section-subtitle" style="max-width: 620px;">{addons.subtitle}</p>
+
+      <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;" role="group" aria-label="Filter add-ons by category">
+        {categories.map((cat, i) => (
+          <button type="button" class:list={['lang-tab', { active: i === 0 }]} data-filter={cat}>
+            {cat}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-3" id="addonsGrid">
+        {addons.items.map((addon) => (
+          <article class="card addon-card" id={addon.slug} data-category={addon.category}>
+            <div class="addon-head">
+              <div class="addon-icon-wrap">
+                <img src="/brand/verbapress-mark.svg" alt="" width="26" height="26" />
+                <span class="addon-badge">{addon.badge}</span>
+              </div>
+              <span class="pill">{addon.category}</span>
+            </div>
+            <div>
+              <h2 style="font-size: 19px; margin-bottom: 6px;">{addon.name}</h2>
+              <p style="font-size: 14px; color: var(--muted);">{addon.summary}</p>
+            </div>
+            <div class="addon-meta">
+              <span class="addon-price">{addon.price}</span>
+              <a href="/pricing/" style="color: var(--cyan-text); font-weight: 600;">Get Add-On →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('#addonsGrid [data-category]');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.filter;
+      buttons.forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      cards.forEach((c) => {
+        c.style.display = target === 'All' || c.dataset.category === target ? '' : 'none';
+      });
+    });
+  });
+</script>

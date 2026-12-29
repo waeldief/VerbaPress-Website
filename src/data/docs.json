@@ -1,0 +1,31 @@
+{
+  "eyebrow": "Documentation",
+  "title": "Quick Start, Hooks & Changelog",
+  "subtitle": "Edit these documentation sections directly in Sveltia CMS (/admin/) or src/data/docs.json.",
+  "sections": [
+    {
+      "id": "quickstart",
+      "badge": "GUIDE",
+      "title": "Quick Start",
+      "body": "Install the plugin zip, select your primary and target locales, pick subdirectory or domain routing, and place the VerbaPress language switcher block in your header."
+    },
+    {
+      "id": "requirements",
+      "badge": "SPECS",
+      "title": "System Requirements",
+      "body": "WordPress 6.4+ · PHP 8.1+ · MySQL 8.0+ or MariaDB 10.6+ · Compatible with Gutenberg, classic themes, and block themes."
+    },
+    {
+      "id": "hooks",
+      "badge": "DEVELOPERS",
+      "title": "Developer Hooks",
+      "body": "Filter hreflang output, register custom post types, extend add-on licensing, and automate imports with WP-CLI commands."
+    },
+    {
+      "id": "changelog",
+      "badge": "RELEASES",
+      "title": "Changelog",
+      "body": "v1.0.0 — Initial release featuring multi-locale routing, RTL support, side-by-side translation editor, and Add-Ons bridge API."
+    }
+  ]
+}

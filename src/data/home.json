@@ -1,0 +1,218 @@
+{
+  "hero": {
+    "badge": "VerbaPress 1.0 · WordPress Multilingual + Add-Ons",
+    "titleLead": "The Simplest Way to Build a",
+    "titleAccent": "Multilingual WordPress Site",
+    "subtitle": "Translate posts, menus, themes, and WooCommerce catalogs effortlessly inside WordPress. Fast native architecture, automatic hreflang SEO, full RTL support, and modular add-ons you only install when you need them.",
+    "primaryCta": { "label": "Get VerbaPress", "href": "/pricing/" },
+    "secondaryCta": { "label": "Explore Add-Ons", "href": "/addons/" },
+    "highlights": [
+      "Zero table bloat",
+      "Full RTL & 90+ locales",
+      "100% WordPress-native ownership"
+    ]
+  },
+  "compatibleWith": {
+    "label": "Designed to work seamlessly with",
+    "items": ["Gutenberg", "WooCommerce", "Elementor", "Rank Math", "Yoast SEO", "WP-CLI"]
+  },
+  "trustStats": [
+    { "value": "< 12 KB", "label": "Frontend asset footprint" },
+    { "value": "90+", "label": "Locales & RTL profiles" },
+    { "value": "100%", "label": "Local DB ownership" },
+    { "value": "6+", "label": "Modular Add-Ons" }
+  ],
+  "previewLanguages": [
+    {
+      "code": "EN",
+      "label": "English",
+      "dir": "ltr",
+      "url": "yoursite.com/en/launch/",
+      "tag": "Published",
+      "headline": "Launch globally without rebuilding your site.",
+      "body": "Manage every translation side-by-side inside WordPress using the editor you already love.",
+      "button": "Read Article"
+    },
+    {
+      "code": "AR",
+      "label": "العربية",
+      "dir": "rtl",
+      "url": "yoursite.com/ar/launch/",
+      "tag": "منشور",
+      "headline": "أطلق موقعك عالميًا دون إعادة بنائه.",
+      "body": "أدر جميع الترجمات جنبًا إلى جنب داخل ووردبريس باستخدام المحرر الذي تعرفه وتفضله.",
+      "button": "اقرأ المقال"
+    },
+    {
+      "code": "ES",
+      "label": "Español",
+      "dir": "ltr",
+      "url": "yoursite.com/es/launch/",
+      "tag": "Publicado",
+      "headline": "Lanza globalmente sin reconstruir tu sitio.",
+      "body": "Gestiona cada traducción lado a lado en WordPress con el editor que ya dominas.",
+      "button": "Leer artículo"
+    },
+    {
+      "code": "FR",
+      "label": "Français",
+      "dir": "ltr",
+      "url": "yoursite.com/fr/launch/",
+      "tag": "Publié",
+      "headline": "Lancez à l’international sans tout refaire.",
+      "body": "Gérez chaque traduction côte à côte dans WordPress avec votre éditeur habituel.",
+      "button": "Lire l'article"
+    }
+  ],
+  "featuresSection": {
+    "eyebrow": "Core Features",
+    "title": "Everything you need to go multilingual—calm, fast, and reliable.",
+    "subtitle": "Engineered around native WordPress standards so your team enjoys a familiar workflow and your visitors enjoy instant page loads.",
+    "items": [
+      {
+        "icon": "editor",
+        "title": "Manual & AI Translation",
+        "description": "Write translations side-by-side manually or accelerate drafts with the AI Auto-Translate Add-On using your own API keys."
+      },
+      {
+        "icon": "rtl",
+        "title": "WordPress-Friendly Interface",
+        "description": "Clean setup wizard, native blocks, calm translation badges, and first-class RTL switching for Arabic, Hebrew, and Persian."
+      },
+      {
+        "icon": "speed",
+        "title": "Achieve High Performance",
+        "description": "Featherweight queries, zero proxy overhead, and minimal frontend assets keep Core Web Vitals firmly in the green."
+      },
+      {
+        "icon": "seo",
+        "title": "SEO-Ready by Default",
+        "description": "Reciprocal hreflang tags, localized URL slugs, canonical safety, and clean integration with Rank Math, Yoast, and SEOPress."
+      },
+      {
+        "icon": "url",
+        "title": "Flexible URL Routing",
+        "description": "Serve languages via /en/ folders, subdomains, or dedicated regional domains from one WordPress installation."
+      },
+      {
+        "icon": "data",
+        "title": "Developer-Friendly & Open",
+        "description": "Clean PHP hooks, REST endpoints, WP-CLI commands, and standard XLIFF/PO/JSON export—your content stays yours forever."
+      }
+    ]
+  },
+  "useCases": {
+    "eyebrow": "Built for Every Site",
+    "title": "From simple blogs to global WooCommerce stores.",
+    "subtitle": "Your passport to a genuinely fast international WordPress presence—whatever you are publishing.",
+    "items": [
+      {
+        "badge": "01",
+        "title": "Web Agencies & Developers",
+        "description": "Standardize multilingual builds across client sites with predictable hooks, WP-CLI automation, and Agency All-Access bundles."
+      },
+      {
+        "badge": "02",
+        "title": "E-Commerce Websites",
+        "description": "Sync WooCommerce products, variations, carts, checkouts, and transactional emails seamlessly across every target market."
+      },
+      {
+        "badge": "03",
+        "title": "Blogging & Publishers",
+        "description": "Publish articles in multiple scripts—including RTL—with clean language switchers and localized SEO metadata."
+      },
+      {
+        "badge": "04",
+        "title": "Corporate & Business",
+        "description": "Deliver localized landing pages, menus, and regional domains while keeping brand voice and glossaries consistent."
+      }
+    ]
+  },
+  "showcase": [
+    {
+      "eyebrow": "SEO-Ready Routing",
+      "title": "Clean URLs and accurate hreflang automatically.",
+      "description": "Search engines reward fast, properly indexed regional pages. VerbaPress generates reciprocal hreflang links, translates slugs cleanly, and isolates each language without slowing down queries.",
+      "bullets": [
+        "Reciprocal hreflang + x-default head output",
+        "Compatible with Rank Math, Yoast SEO, and SEOPress",
+        "Translated category, tag, and custom taxonomy bases"
+      ],
+      "codeLabel": "Generated <head> output",
+      "code": "<link rel=\"alternate\" hreflang=\"en\" href=\"https://site.com/en/pricing/\" />\n<link rel=\"alternate\" hreflang=\"ar\" href=\"https://site.com/ar/الأسعار/\" />\n<link rel=\"alternate\" hreflang=\"es\" href=\"https://site.com/es/precios/\" />\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://site.com/en/pricing/\" />"
+    },
+    {
+      "eyebrow": "Modular Add-Ons Marketplace",
+      "title": "Start lean. Plug in pro power when you scale.",
+      "description": "Instead of forcing every site to load giant unused modules, VerbaPress keeps the core lean and lets you activate specialized Add-Ons directly from our marketplace.",
+      "bullets": [
+        "One-click license sync and automatic updates",
+        "Enable AI translation, WooCommerce, or Page Builders separately",
+        "Save up to 40% with Agency & All-Access bundles"
+      ],
+      "codeLabel": "Active modules overview",
+      "code": "✓ VerbaPress Core          v1.0.0   (Active)\n✓ AI Auto-Translate        v1.0.0   (Active)\n✓ WooCommerce Sync         v1.0.0   (Active)\n○ Elementor & Divi Bridge  v1.0.0   (Optional)\n○ XLIFF Team Workflow      v1.0.0   (Optional)"
+    }
+  ],
+  "steps": {
+    "eyebrow": "Simplified Setup",
+    "title": "Go multilingual in three calm steps.",
+    "items": [
+      {
+        "step": "01",
+        "title": "Install & Pick Languages",
+        "description": "Activate VerbaPress, choose your default locale, and add as many target languages or RTL scripts as you need."
+      },
+      {
+        "step": "02",
+        "title": "Choose Routing & Switcher",
+        "description": "Select /folder/, subdomain, or domain URLs and drop the lightweight switcher block into your header or menu."
+      },
+      {
+        "step": "03",
+        "title": "Translate & Extend",
+        "description": "Translate manually, collaborate via XLIFF, or plug in AI Auto-Translate and WooCommerce Sync anytime."
+      }
+    ]
+  },
+  "comparison": {
+    "eyebrow": "Why VerbaPress",
+    "title": "Designed differently from legacy multilingual plugins.",
+    "subtitle": "A clean modern core paired with optional add-ons—so you never pay a performance tax for features you don't use.",
+    "rows": [
+      { "feature": "Featherweight core footprint", "verbapress": "Yes (< 12 KB)", "legacy": "Heavy" },
+      { "feature": "True RTL & locale font switching", "verbapress": "Built-in", "legacy": "Partial" },
+      { "feature": "Zero vendor lock-in (DB ownership)", "verbapress": "100% Local", "legacy": "Cloud / Mixed" },
+      { "feature": "Modular add-on marketplace", "verbapress": "Pay for what you use", "legacy": "Bundled bloat" },
+      { "feature": "Automatic hreflang & slug SEO", "verbapress": "Included", "legacy": "Add-on / Paid" }
+    ]
+  },
+  "testimonials": {
+    "eyebrow": "Early Feedback (Editable Sample)",
+    "title": "Teams love how calm multilingual WordPress can feel.",
+    "items": [
+      {
+        "quote": "Finally a multilingual setup that feels native to WordPress instead of taking over the entire admin bar with heavy tables.",
+        "author": "Sample Reviewer · Agency Lead",
+        "role": "Replace with real customer quote in home.json"
+      },
+      {
+        "quote": "Switching our English and Arabic pages between LTR and RTL worked right out of the box—and our Lighthouse score stayed intact.",
+        "author": "Sample Reviewer · Publisher",
+        "role": "Replace with real customer quote in home.json"
+      },
+      {
+        "quote": "Only activating the WooCommerce and SEO add-ons we actually need keeps every client site noticeably cleaner to maintain.",
+        "author": "Sample Reviewer · WP Developer",
+        "role": "Replace with real customer quote in home.json"
+      }
+    ]
+  },
+  "ctaBanner": {
+    "eyebrow": "Ready to Launch Worldwide?",
+    "title": "Build a faster multilingual WordPress site today.",
+    "subtitle": "Explore transparent licensing, browse the modular Add-Ons marketplace, and keep full control over every language you publish.",
+    "primaryCta": { "label": "View Pricing", "href": "/pricing/" },
+    "secondaryCta": { "label": "Read Quick Start", "href": "/docs/#quickstart" }
+  }
+}

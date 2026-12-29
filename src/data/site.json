@@ -1,0 +1,79 @@
+{
+  "name": "VerbaPress",
+  "tagline": "WordPress Multi-Languages",
+  "description": "The simplest, fastest way to build a multilingual WordPress site—with native RTL support, SEO-ready routing, and a modular Add-Ons marketplace.",
+  "version": "1.0.0",
+  "nav": [
+    { "label": "Features", "href": "/features/" },
+    { "label": "Add-Ons", "href": "/addons/" },
+    { "label": "Pricing", "href": "/pricing/" },
+    { "label": "Docs", "href": "/docs/" },
+    { "label": "About", "href": "/about/" }
+  ],
+  "navCta": {
+    "label": "Get VerbaPress",
+    "href": "/pricing/"
+  },
+  "footer": {
+    "bio": {
+      "heading": "About VerbaPress",
+      "text": "VerbaPress helps publishers, agencies, and WooCommerce stores build clean, fast, database-friendly multilingual WordPress websites—with zero vendor lock-in and modular add-ons you control.",
+      "credit": "VerbaPress Studio · Independent WordPress Software"
+    },
+    "subscribe": {
+      "heading": "Stay in the loop",
+      "text": "Product updates, new Add-Ons, and practical multilingual SEO guides. Zero spam—unsubscribe anytime.",
+      "placeholder": "you@company.com",
+      "buttonLabel": "Subscribe",
+      "successMessage": "Thanks! You are subscribed to VerbaPress updates (demo mode).",
+      "privacyNote": "Connect this form to Mailchimp, Brevo, ConvertKit, or your API."
+    },
+    "columns": [
+      {
+        "title": "Products",
+        "links": [
+          { "label": "VerbaPress Core", "href": "/features/" },
+          { "label": "Add-Ons Marketplace", "href": "/addons/" },
+          { "label": "WooCommerce Sync", "href": "/addons/#woocommerce-sync" },
+          { "label": "AI Auto-Translate", "href": "/addons/#ai-auto-translate" },
+          { "label": "Pricing & Bundles", "href": "/pricing/" }
+        ]
+      },
+      {
+        "title": "Get Help",
+        "links": [
+          { "label": "Documentation", "href": "/docs/" },
+          { "label": "Quick Start Guide", "href": "/docs/#quickstart" },
+          { "label": "Developer Hooks", "href": "/docs/#hooks" },
+          { "label": "System Requirements", "href": "/docs/#requirements" },
+          { "label": "Changelog", "href": "/docs/#changelog" }
+        ]
+      },
+      {
+        "title": "About Us",
+        "links": [
+          { "label": "Our Story", "href": "/about/" },
+          { "label": "Support Policy", "href": "/about/#support" },
+          { "label": "Contact", "href": "/about/#contact" },
+          { "label": "Translation SEO Tips", "href": "/features/#seo" }
+        ]
+      },
+      {
+        "title": "Legals",
+        "links": [
+          { "label": "Privacy Policy", "href": "/about/#privacy" },
+          { "label": "Terms of Use", "href": "/about/#terms" },
+          { "label": "License Guide", "href": "/pricing/" },
+          { "label": "Refund Policy", "href": "/about/#support" }
+        ]
+      }
+    ],
+    "socials": [
+      { "label": "GitHub", "href": "https://github.com/" },
+      { "label": "X / Twitter", "href": "https://x.com/" },
+      { "label": "WordPress.org", "href": "https://wordpress.org/plugins/" },
+      { "label": "YouTube", "href": "https://youtube.com/" }
+    ],
+    "copyright": "VerbaPress. All rights reserved."
+  }
+}

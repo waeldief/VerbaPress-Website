@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import home from '../data/home.json';
+---
+<BaseLayout title="Features — VerbaPress">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Core Architecture</span>
+      <h1 class="section-title" style="max-width: 720px;">Built to keep multilingual WordPress fast, clean, and SEO-first.</h1>
+      <p class="section-subtitle" style="max-width: 620px;">Edit every feature card directly from <code>src/data/home.json</code>. Expand this page with screenshots, benchmarks, and live demos as the plugin ships.</p>
+    </div>
+  </section>
+
+  <section class="section" id="seo">
+    <div class="container">
+      <div class="grid-3">
+        {home.featuresSection.items.map((item) => (
+          <article class="card">
+            <h2 style="font-size: 19px; margin-bottom: 10px;">{item.title}</h2>
+            <p style="font-size: 14.5px; color: var(--muted);">{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

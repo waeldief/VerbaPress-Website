@@ -1,0 +1,54 @@
+{
+  "eyebrow": "Simple Licensing",
+  "title": "Start lean. Scale with Add-On bundles.",
+  "subtitle": "Edit plans, prices, features, and buttons anytime inside Sveltia CMS (/admin/) or src/data/pricing.json.",
+  "plans": [
+    {
+      "name": "Core Free",
+      "price": "$0",
+      "period": "forever",
+      "desc": "Everything needed to launch a clean multilingual WordPress site.",
+      "features": [
+        "Unlimited languages & RTL",
+        "Side-by-side post translation",
+        "Automatic hreflang & slugs",
+        "Community support"
+      ],
+      "cta": "Download Core",
+      "href": "/about/#contact",
+      "featured": false
+    },
+    {
+      "name": "Pro Bundle",
+      "price": "$119",
+      "period": "/ year",
+      "desc": "Best for growing sites and WooCommerce stores.",
+      "features": [
+        "1–5 WordPress sites",
+        "AI Auto-Translate Add-On",
+        "WooCommerce Sync Add-On",
+        "Multilingual SEO Pro",
+        "Priority email support"
+      ],
+      "cta": "Choose Pro Bundle",
+      "href": "/about/#contact",
+      "featured": true
+    },
+    {
+      "name": "Agency All-Access",
+      "price": "$249",
+      "period": "/ year",
+      "desc": "Every current and future VerbaPress Add-On for client teams.",
+      "features": [
+        "Unlimited client sites",
+        "All marketplace Add-Ons included",
+        "XLIFF Team Workflow",
+        "WP-CLI & developer tools",
+        "Dedicated agency support"
+      ],
+      "cta": "Choose Agency",
+      "href": "/about/#contact",
+      "featured": false
+    }
+  ]
+}

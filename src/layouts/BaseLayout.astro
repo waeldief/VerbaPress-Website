@@ -1,0 +1,66 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import site from '../data/site.json';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = `${site.name} — ${site.tagline}`,
+  description = site.description,
+} = Astro.props;
+---
+<!doctype html>
+<html lang="en" data-theme="light" data-theme-pref="auto">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href="/brand/verbapress-icon-dark.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Plus+Jakarta+Sans:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Zero-flash Auto (System) / Light / Dark bootstrap -->
+    <script is:inline>
+      (function () {
+        var key = 'vp-theme';
+        var pref = 'auto';
+        try { pref = localStorage.getItem(key) || 'auto'; } catch (e) {}
+        var mq = window.matchMedia('(prefers-color-scheme: dark)');
+        var apply = function (p) {
+          var resolved = p === 'auto' ? (mq.matches ? 'dark' : 'light') : p;
+          document.documentElement.setAttribute('data-theme', resolved);
+          document.documentElement.setAttribute('data-theme-pref', p);
+        };
+        apply(pref);
+        window.__vpSetTheme = function (p) {
+          try { localStorage.setItem(key, p); } catch (e) {}
+          apply(p);
+          document.dispatchEvent(new CustomEvent('vp-theme-change', { detail: p }));
+        };
+        if (mq.addEventListener) {
+          mq.addEventListener('change', function () {
+            var current = 'auto';
+            try { current = localStorage.getItem(key) || 'auto'; } catch (e) {}
+            if (current === 'auto') apply('auto');
+          });
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

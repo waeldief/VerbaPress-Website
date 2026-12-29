@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import site from '../data/site.json';
+---
+<BaseLayout title="About — VerbaPress">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">About the Brand</span>
+      <h1 class="section-title">Independent WordPress tools built for clarity &amp; speed.</h1>
+      <p class="section-subtitle" style="max-width: 640px;">{site.footer.bio.text}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2">
+      <article class="card" id="support">
+        <h2 style="font-size: 20px; margin-bottom: 10px;">Support Policy</h2>
+        <p style="color: var(--muted); font-size: 14.5px;">Active license holders receive email support, compatibility updates, and direct assistance configuring routing, RTL typography, and add-ons.</p>
+      </article>
+      <article class="card" id="contact">
+        <h2 style="font-size: 20px; margin-bottom: 10px;">Contact</h2>
+        <p style="color: var(--muted); font-size: 14.5px;">Add your protected contact form (with server-side Turnstile verification and rate limiting—no exposed API keys!) right here.</p>
+      </article>
+      <article class="card" id="privacy">
+        <h2 style="font-size: 20px; margin-bottom: 10px;">Privacy Policy</h2>
+        <p style="color: var(--muted); font-size: 14.5px;">Placeholder section for your privacy terms, cookie disclosure, and newsletter subscription policy.</p>
+      </article>
+      <article class="card" id="terms">
+        <h2 style="font-size: 20px; margin-bottom: 10px;">Terms of Use</h2>
+        <p style="color: var(--muted); font-size: 14.5px;">Placeholder section for licensing, renewals, refunds, and redistribution terms for VerbaPress and marketplace Add-Ons.</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>

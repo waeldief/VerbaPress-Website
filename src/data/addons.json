@@ -1,0 +1,61 @@
+{
+  "eyebrow": "Add-Ons Marketplace",
+  "title": "Extend VerbaPress on demand.",
+  "subtitle": "Lightweight, independently maintained add-ons engineered to snap cleanly into VerbaPress Core.",
+  "items": [
+    {
+      "slug": "ai-auto-translate",
+      "badge": "AI",
+      "category": "Automation",
+      "name": "AI Auto-Translate",
+      "price": "$49/yr",
+      "status": "Featured",
+      "summary": "Translate posts, meta fields, and WooCommerce catalogs with OpenAI, DeepL, or Gemini—using your own API keys and glossaries."
+    },
+    {
+      "slug": "woocommerce-sync",
+      "badge": "WOO",
+      "category": "eCommerce",
+      "name": "WooCommerce Sync",
+      "price": "$59/yr",
+      "status": "Popular",
+      "summary": "Synchronize stock, variations, attributes, cart strings, checkout flows, and transactional emails across every storefront language."
+    },
+    {
+      "slug": "multilingual-seo",
+      "badge": "SEO",
+      "category": "Growth",
+      "name": "Multilingual SEO Pro",
+      "price": "$39/yr",
+      "status": "Popular",
+      "summary": "Deep bridges for Yoast, Rank Math, and SEOPress—per-language schemas, OG tags, sitemaps, and translated URL redirects."
+    },
+    {
+      "slug": "page-builders",
+      "badge": "UI",
+      "category": "Builders",
+      "name": "Elementor & Divi Bridge",
+      "price": "$39/yr",
+      "status": "New",
+      "summary": "Visual string extraction and synced template layouts for Elementor, Divi, and Gutenberg block patterns."
+    },
+    {
+      "slug": "xliff-workflow",
+      "badge": "PRO",
+      "category": "Teams",
+      "name": "XLIFF Team Workflow",
+      "price": "$49/yr",
+      "status": "New",
+      "summary": "Assign translators by language pair, track review status, import/export standard XLIFF 2.0 packages, and lock glossaries."
+    },
+    {
+      "slug": "string-scanner",
+      "badge": "DEV",
+      "category": "Developer",
+      "name": "Theme & String Scanner",
+      "price": "$29/yr",
+      "status": "Core+",
+      "summary": "Index gettext strings across themes and plugins with inline search, PO/MO import, and WP-CLI automation."
+    }
+  ]
+}

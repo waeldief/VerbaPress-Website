@@ -1,0 +1,98 @@
+---
+import site from '../data/site.json';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <!-- Bio / About Brand Credit -->
+      <div class="footer-bio">
+        <a href="/" class="brand-link" aria-label={site.name}>
+          <img src="/brand/verbapress-logo-light.svg" alt="VerbaPress" width="175" height="40" class="logo-for-light" />
+          <img src="/brand/verbapress-logo-dark.svg" alt="VerbaPress" width="175" height="40" class="logo-for-dark" />
+        </a>
+        <p>{site.footer.bio.text}</p>
+        <div class="brand-credit">
+          <img src="/brand/verbapress-mark.svg" alt="" width="14" height="14" />
+          <span>{site.footer.bio.credit}</span>
+        </div>
+      </div>
+
+      <!-- Subscribe Form -->
+      <div class="subscribe-box">
+        <h3>{site.footer.subscribe.heading}</h3>
+        <p>{site.footer.subscribe.text}</p>
+        <form
+          class="subscribe-form"
+          id="newsletterForm"
+          data-success={site.footer.subscribe.successMessage}
+          novalidate
+        >
+          <label for="newsletterEmail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">
+            Email address
+          </label>
+          <input
+            type="email"
+            id="newsletterEmail"
+            name="email"
+            placeholder={site.footer.subscribe.placeholder}
+            required
+          />
+          <button type="submit" class="btn btn-primary btn-sm">
+            {site.footer.subscribe.buttonLabel}
+          </button>
+        </form>
+        <p class="subscribe-msg" id="newsletterMsg" role="status" aria-live="polite"></p>
+        <p class="subscribe-note">{site.footer.subscribe.privacyNote}</p>
+      </div>
+    </div>
+
+    <!-- 4 Useful Links Columns (Products, Get Help, About Us, Legals) -->
+    <div class="footer-links-grid">
+      {site.footer.columns.map((col) => (
+        <div class="footer-col">
+          <h4>{col.title}</h4>
+          <ul>
+            {col.links.map((link) => (
+              <li><a href={link.href}>{link.label}</a></li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <!-- Copyright & Socials -->
+    <div class="footer-bottom">
+      <span>© {year} {site.footer.copyright}</span>
+      <div class="social-links">
+        {site.footer.socials.map((s) => (
+          <a href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
+        ))}
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const form = document.getElementById('newsletterForm') as HTMLFormElement | null;
+  const emailInput = document.getElementById('newsletterEmail') as HTMLInputElement | null;
+  const msg = document.getElementById('newsletterMsg');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const email = emailInput?.value.trim() ?? '';
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      if (msg) {
+        msg.style.color = '#e11d48';
+        msg.textContent = 'Please enter a valid email address.';
+      }
+      emailInput?.focus();
+      return;
+    }
+    if (msg) {
+      msg.style.color = 'var(--cyan-text)';
+      msg.textContent = form.dataset.success ?? 'Subscribed!';
+    }
+    form.reset();
+  });
+</script>

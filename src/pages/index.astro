@@ -1,0 +1,332 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import home from '../data/home.json';
+import addons from '../data/addons.json';
+
+const initialLang = home.previewLanguages[0];
+const icons: Record<string, string> = {
+  speed: '<path d="M13 2L3 14h8l-1 8 10-12h-8l1-8z"/>',
+  seo: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+  rtl: '<path d="M4 7h11M4 12h8M4 17h11M18 7v10M15 14l3 3 3-3"/>',
+  editor: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M12 4v16"/>',
+  url: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+  data: '<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+};
+---
+<BaseLayout>
+  <!-- Airy Centered Hero (Polylang-inspired editorial flow) -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-center">
+        <div class="hero-badge">{home.hero.badge}</div>
+        <h1 class="hero-title">
+          {home.hero.titleLead} <span class="accent">{home.hero.titleAccent}</span>
+        </h1>
+        <p class="hero-subtitle">{home.hero.subtitle}</p>
+        <div class="hero-ctas">
+          <a href={home.hero.primaryCta.href} class="btn btn-primary">{home.hero.primaryCta.label} →</a>
+          <a href={home.hero.secondaryCta.href} class="btn btn-secondary">{home.hero.secondaryCta.label}</a>
+        </div>
+        <ul class="hero-checks">
+          {home.hero.highlights.map((item) => (
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 6L9 17l-5-5" />
+              </svg>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Wide Framed Interactive Multilingual Preview -->
+      <div class="hero-showcase">
+        <div class="mockup-shell" aria-label="Interactive multilingual switcher demo">
+          <div class="mockup-bar">
+            <div class="mockup-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="mockup-url" id="previewUrl">{initialLang.url}</div>
+            <div class="lang-tabs" role="tablist" aria-label="Preview languages">
+              {home.previewLanguages.map((lang, i) => (
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={i === 0 ? 'true' : 'false'}
+                  class:list={['lang-tab', { active: i === 0 }]}
+                  data-lang={JSON.stringify(lang)}
+                >
+                  {lang.code}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div class="mockup-body" id="previewCard" dir={initialLang.dir}>
+            <div>
+              <span class="mockup-status" id="previewTag">{initialLang.tag}</span>
+              <h3 id="previewHeadline">{initialLang.headline}</h3>
+              <p id="previewBody">{initialLang.body}</p>
+              <span class="mockup-cta" id="previewBtn">{initialLang.button}</span>
+            </div>
+
+            <div class="mockup-side" dir="ltr" aria-label="Active locale metadata">
+              <div class="mockup-row"><span>Locale</span><strong id="metaLocale">{initialLang.code}</strong></div>
+              <div class="mockup-row"><span>Direction</span><strong id="metaDir">{initialLang.dir.toUpperCase()}</strong></div>
+              <div class="mockup-row"><span>Hreflang</span><strong id="metaHref">Auto ✓</strong></div>
+              <div class="mockup-row"><span>Routing</span><strong>Subdirectory</strong></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compatibility Strip -->
+  <section class="compat-band" aria-label="Ecosystem compatibility">
+    <div class="container compat-inner">
+      <span class="compat-label">{home.compatibleWith.label}</span>
+      <div class="compat-list">
+        {home.compatibleWith.items.map((name) => (
+          <span class="compat-item">{name}</span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="section-tight">
+    <div class="container stats-grid">
+      {home.trustStats.map((stat) => (
+        <div>
+          <div class="stat-value">{stat.value}</div>
+          <div class="stat-label">{stat.label}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Core Features -->
+  <section class="section" id="features">
+    <div class="container">
+      <div class="section-header center">
+        <span class="eyebrow">{home.featuresSection.eyebrow}</span>
+        <h2 class="section-title">{home.featuresSection.title}</h2>
+        <p class="section-subtitle">{home.featuresSection.subtitle}</p>
+      </div>
+
+      <div class="grid-3">
+        {home.featuresSection.items.map((item) => (
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" set:html={icons[item.icon] ?? icons.speed} />
+            </div>
+            <h3 style="font-size: 19px; margin-bottom: 10px;">{item.title}</h3>
+            <p style="font-size: 15px; color: var(--text-secondary);">{item.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Soft Cyan-Tinted Use Cases Bento -->
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-header center">
+        <span class="eyebrow">{home.useCases.eyebrow}</span>
+        <h2 class="section-title">{home.useCases.title}</h2>
+        <p class="section-subtitle">{home.useCases.subtitle}</p>
+      </div>
+
+      <div class="grid-4">
+        {home.useCases.items.map((uc) => (
+          <article class="card card-tint">
+            <span class="step-num">{uc.badge}</span>
+            <h3 style="font-size: 19px; margin-bottom: 10px;">{uc.title}</h3>
+            <p style="font-size: 14.5px; color: var(--text-secondary);">{uc.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Alternating 50/50 Feature Showcases -->
+  <section class="section">
+    <div class="container">
+      {home.showcase.map((block, index) => (
+        <div class:list={['showcase-row', { reverse: index % 2 === 1 }]}>
+          <div>
+            <span class="eyebrow">{block.eyebrow}</span>
+            <h2 class="section-title" style="font-size: clamp(26px, 3vw, 38px);">{block.title}</h2>
+            <p class="section-subtitle">{block.description}</p>
+            <ul class="check-list">
+              {block.bullets.map((b) => (
+                <li>
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6L9 17l-5-5" />
+                  </svg>
+                  <span>{b}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div class="showcase-visual code-panel">
+            <div class="code-panel-head">{block.codeLabel}</div>
+            <pre><code>{block.code}</code></pre>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Add-Ons Marketplace Preview -->
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-header" style="display:flex;justify-content:space-between;align-items:flex-end;max-width:none;flex-wrap:wrap;gap:20px;">
+        <div style="max-width:620px;">
+          <span class="eyebrow">{addons.eyebrow}</span>
+          <h2 class="section-title">{addons.title}</h2>
+          <p class="section-subtitle">{addons.subtitle}</p>
+        </div>
+        <a href="/addons/" class="btn btn-secondary">View All Add-Ons →</a>
+      </div>
+
+      <div class="grid-3">
+        {addons.items.map((addon) => (
+          <article class="card addon-card">
+            <div class="addon-head">
+              <div class="addon-icon-wrap">
+                <img src="/brand/verbapress-mark.svg" alt="" width="26" height="26" />
+                <span class="addon-badge">{addon.badge}</span>
+              </div>
+              <span class="pill">{addon.status}</span>
+            </div>
+            <div>
+              <h3 style="font-size: 19px; margin-bottom: 6px;">{addon.name}</h3>
+              <p style="font-size: 14.5px; color: var(--text-secondary);">{addon.summary}</p>
+            </div>
+            <div class="addon-meta">
+              <span class="addon-price">{addon.price}</span>
+              <a href={`/addons/#${addon.slug}`} style="color: var(--cyan-text); font-weight: 600;">Details →</a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Step Setup -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header center">
+        <span class="eyebrow">{home.steps.eyebrow}</span>
+        <h2 class="section-title">{home.steps.title}</h2>
+      </div>
+      <div class="grid-3">
+        {home.steps.items.map((s) => (
+          <article class="card">
+            <span class="step-num">Step {s.step}</span>
+            <h3 style="font-size: 20px; margin-bottom: 10px;">{s.title}</h3>
+            <p style="font-size: 15px; color: var(--text-secondary);">{s.description}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparison Table -->
+  <section class="section section-soft">
+    <div class="container">
+      <div class="section-header center">
+        <span class="eyebrow">{home.comparison.eyebrow}</span>
+        <h2 class="section-title">{home.comparison.title}</h2>
+        <p class="section-subtitle">{home.comparison.subtitle}</p>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Capability</th>
+              <th style="color: var(--cyan-text);">VerbaPress</th>
+              <th>Legacy Plugins</th>
+            </tr>
+          </thead>
+          <tbody>
+            {home.comparison.rows.map((row) => (
+              <tr>
+                <td>{row.feature}</td>
+                <td class="vp-col">✓ {row.verbapress}</td>
+                <td class="legacy-col">{row.legacy}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header center">
+        <span class="eyebrow">{home.testimonials.eyebrow}</span>
+        <h2 class="section-title">{home.testimonials.title}</h2>
+      </div>
+      <div class="grid-3">
+        {home.testimonials.items.map((t) => (
+          <article class="card card-tint">
+            <p class="quote-text">“{t.quote}”</p>
+            <div class="quote-author">{t.author}</div>
+            <div class="quote-role">{t.role}</div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA Banner -->
+  <section class="section-tight" style="padding-bottom: 96px;">
+    <div class="container">
+      <div class="cta-banner">
+        <span class="eyebrow">{home.ctaBanner.eyebrow}</span>
+        <h2 class="section-title" style="max-width: 640px; margin: 16px auto 0;">{home.ctaBanner.title}</h2>
+        <p class="section-subtitle" style="max-width: 560px; margin: 14px auto 0;">{home.ctaBanner.subtitle}</p>
+        <div class="hero-ctas">
+          <a href={home.ctaBanner.primaryCta.href} class="btn btn-cyan">{home.ctaBanner.primaryCta.label} →</a>
+          <a href={home.ctaBanner.secondaryCta.href} class="btn btn-secondary">{home.ctaBanner.secondaryCta.label}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.lang-tab');
+  const card = document.getElementById('previewCard');
+  const url = document.getElementById('previewUrl');
+  const tag = document.getElementById('previewTag');
+  const headline = document.getElementById('previewHeadline');
+  const body = document.getElementById('previewBody');
+  const btn = document.getElementById('previewBtn');
+  const metaLocale = document.getElementById('metaLocale');
+  const metaDir = document.getElementById('metaDir');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const data = JSON.parse(tab.dataset.lang ?? '{}');
+      tabs.forEach((t) => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      if (card) card.dir = data.dir;
+      if (url) url.textContent = data.url;
+      if (tag) tag.textContent = data.tag;
+      if (headline) headline.textContent = data.headline;
+      if (body) body.textContent = data.body;
+      if (btn) btn.textContent = data.button;
+      if (metaLocale) metaLocale.textContent = data.code;
+      if (metaDir) metaDir.textContent = String(data.dir || 'ltr').toUpperCase();
+    });
+  });
+</script>

@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import pricing from '../data/pricing.json';
+---
+<BaseLayout title="Pricing — VerbaPress">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">{pricing.eyebrow}</span>
+      <h1 class="section-title">{pricing.title}</h1>
+      <p class="section-subtitle" style="max-width: 600px;">{pricing.subtitle}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="grid-3">
+        {pricing.plans.map((p) => (
+          <article class="card" style={p.featured ? 'border-color: var(--cyan); box-shadow: 0 0 0 1px var(--cyan-glow), 0 24px 60px rgba(6,182,212,0.12);' : ''}>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <h2 style="font-size: 20px;">{p.name}</h2>
+              {p.featured && <span class="pill">Most Popular</span>}
+            </div>
+            <div style="display:flex;align-items:baseline;gap:6px;margin-bottom:10px;">
+              <span style="font-size: 40px; font-weight: 700; letter-spacing: -0.03em; color: var(--cyan-text);">{p.price}</span>
+              <span style="color: var(--muted); font-size: 14px;">{p.period}</span>
+            </div>
+            <p style="font-size: 14px; color: var(--muted); margin-bottom: 20px;">{p.desc}</p>
+            <ul class="check-list" style="margin-bottom: 24px;">
+              {p.features.map((f) => (
+                <li>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6L9 17l-5-5" />
+                  </svg>
+                  <span>{f}</span>
+                </li>
+              ))}
+            </ul>
+            <a href={p.href} class:list={['btn', p.featured ? 'btn-primary' : 'btn-secondary']} style="width:100%;">{p.cta}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

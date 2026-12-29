@@ -1,0 +1,25 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import docs from '../data/docs.json';
+---
+<BaseLayout title="Docs — VerbaPress">
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">{docs.eyebrow}</span>
+      <h1 class="section-title">{docs.title}</h1>
+      <p class="section-subtitle" style="max-width: 620px;">{docs.subtitle}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-2">
+      {docs.sections.map((sec) => (
+        <article class="card" id={sec.id}>
+          <span class="step-num">{sec.badge}</span>
+          <h2 style="font-size: 20px; margin-bottom: 10px;">{sec.title}</h2>
+          <p style="color: var(--muted); font-size: 14.5px;">{sec.body}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

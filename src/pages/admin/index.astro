@@ -1,0 +1,18 @@
+---
+// Renders the Sveltia CMS entry point at /admin and /admin/ in dev & production builds.
+// Config stays at public/admin/config.yml -> served at /admin/config.yml.
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>VerbaPress CMS — Content Manager</title>
+    <link rel="icon" type="image/svg+xml" href="/brand/verbapress-icon-dark.svg" />
+    <link href="/admin/config.yml" type="application/yaml" rel="cms-config-url" />
+  </head>
+  <body>
+    <script is:inline src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js" type="module"></script>
+  </body>
+</html>
