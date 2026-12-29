@@ -22,20 +22,8 @@
     "label": "Designed to work seamlessly with",
     "items": [
       {
-        "name": "Gutenberg",
-        "logo": "/compat/icons/gutenberg.svg"
-      },
-      {
         "name": "WooCommerce",
         "logo": "/compat/icons/woocommerce.svg"
-      },
-      {
-        "name": "Elementor",
-        "logo": "/compat/icons/elementor.svg"
-      },
-      {
-        "name": "Yoast SEO",
-        "logo": "/compat/icons/yoast-seo.svg"
       },
       {
         "name": "Rank Math",
@@ -48,6 +36,30 @@
       {
         "name": "WPForms",
         "logo": "/compat/icons/wpforms.png"
+      },
+      {
+        "name": "Akismet",
+        "logo": "/compat/icons/akismet.png"
+      },
+      {
+        "name": "Jetpack",
+        "logo": "/compat/icons/jetpack.svg"
+      },
+      {
+        "name": "WP Mail SMTP",
+        "logo": "/compat/icons/wp-mail-smtp.png"
+      },
+      {
+        "name": "Autoptimize",
+        "logo": "/compat/icons/autoptimize.png"
+      },
+      {
+        "name": "WP Super Cache",
+        "logo": "/compat/icons/wp-super-cache.png"
+      },
+      {
+        "name": "Classic Editor",
+        "logo": "/compat/icons/classic-editor.png"
       },
       {
         "name": "Wordfence",
@@ -74,10 +86,6 @@
         "logo": "/compat/icons/w3-total-cache.png"
       },
       {
-        "name": "UpdraftPlus",
-        "logo": "/compat/icons/updraftplus.svg"
-      },
-      {
         "name": "Really Simple SSL",
         "logo": "/compat/icons/really-simple-ssl.png"
       },
@@ -88,26 +96,6 @@
       {
         "name": "All-in-One WP Migration",
         "logo": "/compat/icons/all-in-one-wp-migration.png"
-      },
-      {
-        "name": "WP-CLI",
-        "logo": "/compat/icons/wp-cli.svg"
-      },
-      {
-        "name": "Astra",
-        "logo": "/compat/icons/astra.svg"
-      },
-      {
-        "name": "GeneratePress",
-        "logo": "/compat/icons/generatepress.svg"
-      },
-      {
-        "name": "Blocksy",
-        "logo": "/compat/icons/blocksy.svg"
-      },
-      {
-        "name": "Storefront",
-        "logo": "/compat/icons/storefront.svg"
       }
     ]
   },
