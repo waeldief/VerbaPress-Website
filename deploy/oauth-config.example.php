@@ -24,4 +24,8 @@ return [
     // The CMS only edits files in this repository. 'public_repo' is the narrowest
     // scope that allows commits to it. Use 'repo' if the repository goes private.
     'scope'         => 'public_repo',
+
+    // Owner/name of the repository the CMS writes to. callback.php verifies that
+    // the signed-in account can actually push here before handing over the token.
+    'repo'          => 'waeldief/VerbaPress-Website',
 ];

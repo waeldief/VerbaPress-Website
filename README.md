@@ -70,6 +70,11 @@ The secret stays server-side through the whole flow; only the short-lived token
 reaches the browser. Until the config file exists, `/oauth/auth.php` returns a
 `503` explaining what is missing.
 
+Before handing the token over, `callback.php` checks it against `GET /user` and
+`GET /repos/{repo}` (with write permission). Sveltia only says "you don't have
+access to the repository" when that call fails, so failing here prints the real
+reason — wrong scope, wrong repo name, or a read-only account.
+
 ## Deploy
 
 Upload the contents of `dist/` to `/verba.mwmworld.net/` over FTP, then upload

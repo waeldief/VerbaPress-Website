@@ -83,22 +83,96 @@ $status   = (int) curl_getinfo($request, CURLINFO_RESPONSE_CODE);
 $curlErr  = curl_error($request);
 curl_close($request);
 
+// A 4xx (not 5xx) on purpose: Cloudflare, which fronts this host, swaps an origin
+// 5xx body for its own error page and the real reason would never reach the editor.
 if ($response === false) {
-    fail(502, 'Could not reach GitHub: ' . $curlErr);
+    fail(400, 'Could not reach GitHub: ' . $curlErr);
 }
 
 /** @var array<string,mixed>|null $payload */
 $payload = json_decode((string) $response, true);
 
 if (!is_array($payload) || empty($payload['access_token'])) {
-    $reason = is_array($payload) && isset($payload['error_description'])
-        ? (string) $payload['error_description']
-        : 'GitHub did not return an access token (HTTP ' . $status . ').';
-    fail(502, $reason);
+    if (is_array($payload) && isset($payload['error_description'])) {
+        $reason = (string) $payload['error_description'];
+    } elseif (is_array($payload) && isset($payload['error'])) {
+        $reason = 'GitHub refused the token request: ' . (string) $payload['error']
+            . '. Check that the client id and secret in verba-oauth-config.php match the OAuth App.';
+    } else {
+        $reason = 'GitHub did not return an access token (HTTP ' . $status . ').';
+    }
+    fail(400, $reason);
 }
 
 $token = (string) $payload['access_token'];
-?>
+
+// --- Sanity check the token before handing it to the CMS ---------------------
+// Sveltia calls GET /repos/{owner}/{repo} and reports "you don't have access to
+// the repository" for a 401/403/404, which hides the real cause (bad scope,
+// wrong repo, a token GitHub will not honour). Check it here so the editor gets
+// the actual reason instead.
+$scope = isset($payload['scope']) ? (string) $payload['scope'] : '';
+$repo  = isset($config['repo']) ? (string) $config['repo'] : '';
+
+/** GET a GitHub API URL with the token. @return array{0:int,1:string} */
+function ghGet(string $url, string $token): array
+{
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 10,
+        CURLOPT_TIMEOUT        => 20,
+        CURLOPT_HTTPHEADER     => [
+            'Accept: application/vnd.github+json',
+            'User-Agent: VerbaPress-CMS-OAuth',
+            'Authorization: token ' . $token,
+        ],
+    ]);
+    $body   = curl_exec($ch);
+    $status = (int) curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
+    curl_close($ch);
+
+    return [$status, (string) $body];
+}
+
+[$whoStatus, $whoBody] = ghGet('https://api.github.com/user', $token);
+$who = json_decode($whoBody, true);
+$login = is_array($who) && isset($who['login']) ? (string) $who['login'] : '';
+
+if ($whoStatus !== 200) {
+    fail(400, 'GitHub issued a token, but it is not valid (GET /user returned HTTP '
+        . $whoStatus . '). The client id and secret may belong to a different OAuth App.');
+}
+
+if ($repo !== '') {
+    [$repoStatus, $repoBody] = ghGet('https://api.github.com/repos/' . $repo, $token);
+    if ($repoStatus !== 200) {
+        $canPush = '';
+        $decoded = json_decode($repoBody, true);
+        if (is_array($decoded) && isset($decoded['permissions'])) {
+            $canPush = isset($decoded['permissions']['push']) && $decoded['permissions']['push']
+                ? 'yes' : 'no';
+        }
+        fail(400, 'Signed in as ' . ($login !== '' ? $login : 'unknown user')
+            . ', but GitHub returned HTTP ' . $repoStatus . ' for the repository ' . $repo
+            . ' (granted scopes: ' . ($scope !== '' ? $scope : 'none reported') . ')'
+            . ($canPush !== '' ? ', push permission: ' . $canPush : '')
+            . '. Check that the repository name in admin/config.yml matches, and that this'
+            . ' account has write access to it.');
+    }
+    $decoded = json_decode($repoBody, true);
+    $writeOk = is_array($decoded) && isset($decoded['permissions']['push'])
+        && $decoded['permissions']['push'] === true;
+    if (!$writeOk) {
+        fail(400, 'Signed in as ' . ($login !== '' ? $login : 'unknown user')
+            . ', but that account has read-only access to ' . $repo
+            . ' (granted scopes: ' . ($scope !== '' ? $scope : 'none reported')
+            . '). The CMS needs write access to save content.');
+    }
+}
+
+header('X-VP-Signed-In-As: ' . $login);
+?> 
 <!doctype html>
 <html lang="en">
   <head>
