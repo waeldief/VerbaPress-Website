@@ -5,6 +5,10 @@ Options -Indexes
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Static marketing site: it needs none of the powerful browser features, so
+  # every one of them is switched off. fullscreen stays available to the site
+  # itself, and nothing here is used by the /admin CMS panel.
+  Header always set Permissions-Policy "accelerometer=(), autoplay=(), browsing-topics=(), camera=(), display-capture=(), encrypted-media=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(), publickey-credentials-get=(), screen-wake-lock=(), sync-xhr=(), usb=(), xr-spatial-tracking=()"
   <FilesMatch "^(config\.yml)$">
     Header set X-Robots-Tag "noindex, nofollow"
   </FilesMatch>
