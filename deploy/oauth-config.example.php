@@ -1,0 +1,27 @@
+<?php
+/**
+ * VerbaPress CMS — GitHub OAuth app credentials.
+ *
+ * This file belongs ABOVE the document root, at:
+ *   /home/mwmworld/verba-oauth-config.php
+ * i.e. one level above the site folder, so it is never served over HTTP.
+ * (public/oauth/auth.php looks for it there with dirname(__DIR__, 2).)
+ *
+ * Where the values come from:
+ *   GitHub > Settings > Developer settings > OAuth Apps > New OAuth App
+ *     Application name:               VerbaPress CMS (verba.mwmworld.net)
+ *     Homepage URL:                   https://verba.mwmworld.net
+ *     Authorization callback URL:     https://verba.mwmworld.net/oauth/callback.php
+ *   then "Generate a new client secret".
+ *
+ * Never commit the real file. This example holds placeholders only.
+ */
+return [
+    'client_id'     => 'YOUR_GITHUB_OAUTH_CLIENT_ID',
+    'client_secret' => 'YOUR_GITHUB_OAUTH_CLIENT_SECRET',
+    'callback_url'  => 'https://verba.mwmworld.net/oauth/callback.php',
+
+    // The CMS only edits files in this repository. 'public_repo' is the narrowest
+    // scope that allows commits to it. Use 'repo' if the repository goes private.
+    'scope'         => 'public_repo',
+];

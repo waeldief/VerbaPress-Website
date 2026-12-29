@@ -8,6 +8,10 @@ backend:
   name: github
   repo: waeldief/VerbaPress-Website
   branch: main
+  # Our own OAuth proxy (public/oauth/), deployed at /oauth/.
+  # Sign-in goes to <base_url>/<auth_endpoint> -> GitHub -> /oauth/callback.php
+  base_url: https://verba.mwmworld.net/oauth
+  auth_endpoint: auth.php
 
 site_url: https://verba.mwmworld.net
 display_url: https://verba.mwmworld.net

@@ -27,7 +27,7 @@ Options -Indexes
 
 # Prevent indexing the staging CMS panel
 <IfModule mod_setenvif.c>
-  SetEnvIf Request_URI "^/admin" NOINDEX_ADMIN=1
+  SetEnvIf Request_URI "^/(admin|oauth)" NOINDEX_ADMIN=1
 </IfModule>
 <IfModule mod_headers.c>
   Header always set X-Robots-Tag "noindex, nofollow" env=NOINDEX_ADMIN

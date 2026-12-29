@@ -40,8 +40,35 @@ GitHub backend on `waeldief/VerbaPress-Website`, branch `main`). It can also
 work against the local repository from `http://127.0.0.1:4321/admin/`.
 Uploaded media goes to `public/images/` and is served from `/images/`.
 
-Online CMS editing via GitHub needs an OAuth app configured for the backend
-(Sveltia CMS uses its own `/api/auth` redirect or a Cloudflare Worker proxy).
+### Sign in with GitHub (OAuth proxy)
+
+Editing through `/admin/` needs an OAuth proxy. This repo ships a small PHP one
+in `public/oauth/`, deployed at `https://verba.mwmworld.net/oauth/`:
+
+| Endpoint | Role |
+| --- | --- |
+| `/oauth/auth.php` | Sets a one-time `state` cookie, redirects to GitHub |
+| `/oauth/callback.php` | Verifies `state`, exchanges the code for a token server-side, posts it to the CMS window |
+
+`admin/config.yml` points at it with `base_url: https://verba.mwmworld.net/oauth`
+and `auth_endpoint: auth.php`.
+
+The client id and secret are **not** in the repo. They live above the document
+root, one level up from the site folder:
+
+```
+/home/mwmworld/verba-oauth-config.php
+```
+
+Copy `deploy/oauth-config.example.php` there and fill in the values from a GitHub
+OAuth App configured as:
+
+- Homepage URL: `https://verba.mwmworld.net`
+- Authorization callback URL: `https://verba.mwmworld.net/oauth/callback.php`
+
+The secret stays server-side through the whole flow; only the short-lived token
+reaches the browser. Until the config file exists, `/oauth/auth.php` returns a
+`503` explaining what is missing.
 
 ## Deploy
 
