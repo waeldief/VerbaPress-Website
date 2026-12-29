@@ -6,11 +6,11 @@
 # - For online editing via GitHub, replace YOUR_GITHUB_USER/YOUR_REPO below with your real repo.
 backend:
   name: github
-  repo: YOUR_GITHUB_USER/YOUR_REPO
+  repo: waeldief/VerbaPress-Website
   branch: main
 
-site_url: https://verbapress.example
-display_url: https://verbapress.example
+site_url: https://verba.mwmworld.net
+display_url: https://verba.mwmworld.net
 logo_url: /brand/verbapress-icon-dark.svg
 
 # Uploaded images live in public/images/ and are served at /images/...
