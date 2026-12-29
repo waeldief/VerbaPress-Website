@@ -1,5 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import contact from '../data/contact.json';
+
+const turnstileSiteKey = contact.turnstileSiteKey || '';
 ---
 <BaseLayout
   title="Contact — VerbaPress"
@@ -44,6 +47,9 @@ import BaseLayout from '../layouts/BaseLayout.astro';
         </div>
 
         <button type="submit" class="btn btn-primary" id="contactSubmit">Send message</button>
+        {turnstileSiteKey && (
+          <div class="cf-turnstile contact-turnstile" data-sitekey={turnstileSiteKey} data-theme="auto" data-size="flexible"></div>
+        )}
         <p class="contact-msg" id="contactMsg" role="status" aria-live="polite"></p>
         <p class="contact-note">Your address is used only to reply to this message. No lists, no sharing.</p>
       </form>
@@ -109,8 +115,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
             button.disabled = false;
             button.textContent = 'Send message';
             stamp.value = String(Math.floor(Date.now() / 1000));
+            // Each Turnstile token is single-use; ask for a fresh one.
+            if (window.turnstile) { try { window.turnstile.reset(); } catch (e) {} }
           });
       });
     })();
   </script>
+  {turnstileSiteKey && (
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  )}
 </BaseLayout>

@@ -121,6 +121,38 @@ foreach (['name' => $name, 'email' => $email] as $field => $value) {
     }
 }
 
+// --- Cloudflare Turnstile ---------------------------------------------------
+// Enabled by setting turnstile_secret in the config. The widget on the page
+// fills cf-turnstile-response with a single-use token; we check it server-side
+// before anything is written to disk or mailed.
+$turnstileSecret = (string) ($config['turnstile_secret'] ?? '');
+if ($turnstileSecret !== '') {
+    $token = (string) ($_POST['cf-turnstile-response'] ?? '');
+    if ($token === '') {
+        respond(400, ['ok' => false, 'error' => 'Please complete the verification check and try again.']);
+    }
+
+    $ch = curl_init('https://challenges.cloudflare.com/turnstile/v0/siteverify');
+    curl_setopt_array($ch, [
+        CURLOPT_POST           => true,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_CONNECTTIMEOUT => 10,
+        CURLOPT_TIMEOUT        => 20,
+        CURLOPT_POSTFIELDS     => http_build_query([
+            'secret'   => $turnstileSecret,
+            'response' => $token,
+            'remoteip' => $ip,
+        ]),
+    ]);
+    $verifyBody = curl_exec($ch);
+    curl_close($ch);
+
+    $verify = json_decode((string) $verifyBody, true);
+    if (!is_array($verify) || empty($verify['success'])) {
+        respond(400, ['ok' => false, 'error' => 'The verification check did not pass. Please try again.']);
+    }
+}
+
 // --- Record the attempt -----------------------------------------------------
 $sent[] = time();
 $globalSent[] = time();

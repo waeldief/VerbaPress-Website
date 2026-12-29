@@ -37,4 +37,9 @@ return [
     // Abuse limits: messages per hashed IP per hour, and overall per hour.
     'max_per_ip_per_hour' => 5,
     'max_per_hour'        => 60,
+
+    // Cloudflare Turnstile. The secret is checked here; the matching site key
+    // goes in src/data/contact.json so the page can render the widget.
+    // Leave the secret empty to run on the honeypot + rate limit alone.
+    'turnstile_secret'    => '',
 ];

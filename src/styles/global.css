@@ -1156,3 +1156,6 @@ td.legacy-col { color: var(--muted); }
 @media (max-width: 860px) {
   .contact-grid { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Turnstile widget sits above the submit button. */
+.contact-turnstile { margin: 2px 0 6px; min-height: 65px; max-width: 100%; }
