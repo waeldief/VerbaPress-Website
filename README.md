@@ -104,3 +104,19 @@ WordPress.org plugin asset directory where the plugin publishes an icon and as
 a plain monogram otherwise. Each URL is served with a content hash
 (`?v=…`) because `public/compat/` carries a long cache header and a replaced
 file would otherwise keep showing the old copy behind Cloudflare.
+
+## Contact form
+
+`/contact/` posts to `public/contact/send.php`. The endpoint is guarded by a
+honeypot field, a minimum fill time, a per-IP sliding-hour limit and field
+validation that refuses control characters; rate-limit buckets are keyed by a
+SHA-256 of the address, so no visitor IP is stored.
+
+It sends over SMTP using a small built-in client. Settings live above the
+document root at `/home/mwmworld/verbapress-mail-config.php` (copy
+`deploy/mail-config.example.php`) — the live site uses Google Workspace SMTP as
+`w@mwmworld.com` with an App Password.
+
+The From address must sit on a domain that sends mail: `verba.mwmworld.net`
+carries `v=spf1 -all` and DMARC `p=reject`, so a From on that host would bounce.
+`mwmworld.com` is the sending domain here.
