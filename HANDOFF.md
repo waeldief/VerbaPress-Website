@@ -1,0 +1,125 @@
+# Handoff — VerbaPress website
+
+Last updated: 2026-12-29
+
+## What this is
+
+Marketing site for the VerbaPress WordPress multilingual plugin.
+
+| | |
+| --- | --- |
+| Live | https://verba.mwmworld.net |
+| Repo | https://github.com/waeldief/VerbaPress-Website (public, `main`) |
+| Stack | Astro 5 static build + Sveltia CMS at `/admin/` |
+| Host | cPanel, FTP `ftp.mwmworld.com`, dir `/home/mwmworld/verba.mwmworld.net/` (FTP root is the home dir, so the FTP path is `/verba.mwmworld.net/`) |
+| Deploy | GitHub Actions → FTP on every push to `main` |
+| CDN/DNS | Cloudflare in front of the origin |
+
+## How the moving parts fit
+
+```
+CMS save (/admin/)  ->  commit to main  ->  GitHub Actions (npm ci, build)
+   -> FTP-Deploy-Action uploads dist/  ->  live in ~40s
+```
+
+- `.github/workflows/deploy.yml` — build + upload. Secrets: `FTP_HOST`,
+  `FTP_USERNAME`, `FTP_PASSWORD`.
+- `dist/.htaccess` is **excluded** from the upload on purpose: the live
+  `.htaccess` also carries a cPanel-generated PHP block. When the site rules in
+  `public/.htaccess` change, the live file has to be re-merged by hand
+  (cPanel block from the backup + `public/.htaccess`) and uploaded over FTP.
+- `dangerous-clean-slate: false`, so `/Docs/`, `index.php`, `php.ini`,
+  `.user.ini` are never deleted. `/Docs/` is a separate Next.js export that
+  lives at the same document root — do not touch it.
+- Backups of the earlier remote `.htaccess` are in
+  `C:/WinTools/AI_Projects/deep-flash/_deploy-backup/verba.mwmworld.net/`.
+
+## Credentials and where they live
+
+| Secret | Location |
+| --- | --- |
+| FTP host/user/pass | GitHub repo secrets (deploy) and the local ftp note file |
+| GitHub OAuth client id | `verba-oauth-config.php` above the webroot |
+| GitHub OAuth client secret | same file |
+| SMTP username / app password | `verbapress-mail-config.php` above the webroot |
+| Turnstile secret | same file |
+| Turnstile site key (public) | `src/data/contact.json` |
+| `verbapress-oauth-config.php`, `verbapress-mail-config.php` | gitignored locally, never in the repo |
+
+Files above the webroot live in `/home/mwmworld/` — one level above the site
+folder, so they cannot be fetched over HTTP (verified: 404).
+
+## What is done
+
+### Site and CMS
+- Astro site (8 pages) building to static files; brand SVGs, one CSS bundle.
+- Sveltia CMS at `/admin/` and a GitHub OAuth proxy at `/oauth/` (PHP, two
+  endpoints: `auth.php` starts the flow with a state cookie, `callback.php`
+  checks state, exchanges the code, verifies the token against `GET /user` and
+  `GET /repos/{repo}` with write permission, then posts it to the CMS window).
+- CMS edits save to `main` and the deploy workflow publishes them.
+- Repo is public; the OAuth app requires `scope=repo` only if it goes private
+  again.
+
+### Contact form
+- `/contact/` page + `public/contact/send.php`.
+- Guards, in order: honeypot → 3s minimum fill time → **Cloudflare Turnstile**
+  (token verified server-side) → per-IP 5/hour + 60/hour cap → field validation
+  that refuses control characters.
+- Sends over SMTP (built-in client, no library) through Google Workspace as
+  `w@mwmworld.com` to `web@mwmworld.com`.
+- Rate-limit buckets are stored as a SHA-256 of the IP; no raw IP on disk.
+- The footer "Contact" link and the `/about/#contact` card point at the form.
+
+### Compatibility strip
+- Marquee on the home page: 19 real plugin logos (WordPress.org assets),
+  60px tall, infinite loop with a duplicated track, pauses on hover, no motion
+  under `prefers-reduced-motion`.
+- Names are `title`/`alt` on the images; no text beside the logo.
+- Logos are served from `public/compat/icons/` with a content hash on the URL
+  (`?v=…`) because the host caches images for a month and a replaced file would
+  otherwise keep showing the old copy behind Cloudflare.
+
+### Security headers (live `.htaccess`)
+- `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: DENY`,
+  `Permissions-Policy`, `Content-Security-Policy` (Google Fonts, inline
+  scripts, unpkg + jsDelivr + api.github.com + githubstatus for `/admin`,
+  challenges.cloudflare.com for Turnstile, blob: images and manifest).
+- Verified in a browser: no CSP violations on `/` or `/admin/`.
+
+### DNS and mail authentication
+- `verba.mwmworld.net` TXT `v=spf1 -all` (the host sends no mail).
+- `_dmarc.verba.mwmworld.net` TXT `v=DMARC1; p=reject; rua=mailto:web@mwmworld.com`.
+- `mwmworld.net` TXT `v=spf1 ip4:65.98.19.111 include:_spf.google.com ~all`.
+- DKIM for `mwmworld.com` was being configured in Google Admin at handoff.
+
+## What is next
+
+1. **Verify DKIM for `mwmworld.com`** once the Google Admin TXT record is
+   published (`google._domainkey.mwmworld.com` should resolve). Until then
+   form mail passes SPF but is unsigned.
+2. **Consider tightening DMARC on `mwmworld.com`** from `p=none` to
+   `p=quarantine` after a week of reports (it is `p=none` today).
+3. **Re-run the site scan** (`red.run.cloud`) to confirm the five findings are
+   closed on the current build.
+4. **Content pass**: the `/about/` page still has placeholder cards for the
+   privacy policy, terms of use and licensing text; the docs link in the nav
+   points at `/Docs/` which is the separate export.
+5. **Optional**: move the two config files above the webroot into a single
+   `verbapress-config.php` if more endpoints appear; `git similarity` currently
+   keeps OAuth and mail settings apart.
+6. **If the repo flips back to private**: nothing to change in the CMS — it
+   already requests `scope=repo`.
+
+## Quick checks
+
+```bash
+# Is the site up and are the headers there?
+curl -sS -D - -o /dev/null https://verba.mwmworld.net/ | grep -iE 'x-frame|content-security|permissions-policy'
+
+# Last deploy
+gh run list --workflow=deploy.yml --limit 3
+
+# Rebuild and preview locally
+npm ci && npm run build && npm run preview -- --port 4399
+```
