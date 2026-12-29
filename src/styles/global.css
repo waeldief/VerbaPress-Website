@@ -1087,3 +1087,72 @@ td.legacy-col { color: var(--muted); }
   .section { padding: 68px 0; }
   .hero { padding: 128px 0 56px; }
 }
+
+/* Contact page */
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 26px;
+  align-items: start;
+}
+
+.contact-form { display: grid; gap: 16px; }
+
+/* Honeypot: reachable by bots that read the markup, invisible to people. */
+.contact-hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.field { display: grid; gap: 6px; }
+
+.field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 14.5px;
+}
+
+.field textarea { resize: vertical; min-height: 150px; }
+.field input:focus,
+.field textarea:focus { border-color: var(--cyan); outline: none; }
+
+.contact-form .btn { justify-self: start; }
+
+.contact-msg { min-height: 20px; font-size: 13.5px; color: var(--muted); }
+.contact-msg.is-ok { color: var(--cyan-text); }
+.contact-msg.is-error { color: #d05353; }
+.contact-note { font-size: 12.5px; color: var(--muted); }
+
+.contact-aside h2 { font-size: 18px; margin-bottom: 12px; }
+.contact-points { list-style: none; display: grid; gap: 10px; padding: 0; margin: 0; }
+.contact-points li { position: relative; padding-left: 18px; font-size: 14px; color: var(--muted); }
+.contact-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--cyan);
+}
+.contact-points a { color: var(--cyan-text); }
+
+@media (max-width: 860px) {
+  .contact-grid { grid-template-columns: minmax(0, 1fr); }
+}

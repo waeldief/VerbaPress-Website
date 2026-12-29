@@ -9,3 +9,7 @@ Thumbs.db
 
 # OAuth app credentials — stored above the webroot, never in the repo
 verba-oauth-config.php
+
+# Contact form: SMTP credentials and rate-limit data live outside the repo
+verbapress-mail-config.php
+verbapress-mail-data/

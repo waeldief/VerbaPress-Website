@@ -1,0 +1,116 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout
+  title="Contact — VerbaPress"
+  description="Questions about licensing, translations, or a WooCommerce setup? Send VerbaPress a message and you'll get a reply by email."
+>
+  <section class="page-hero">
+    <div class="container">
+      <span class="eyebrow">Contact</span>
+      <h1 class="section-title">Tell us what you're building.</h1>
+      <p class="section-subtitle" style="max-width: 640px;">
+        Licensing questions, a tricky multilingual WooCommerce setup, or a bug to report — send a
+        note and you'll get an answer by email.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <form class="card contact-form" id="contactForm" action="/contact/send.php" method="post" novalidate>
+        {/* Honeypot: hidden from people, bait for bots. A filled value is dropped. */}
+        <div class="contact-hp" aria-hidden="true">
+          <label for="website">Website</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+        </div>
+        <input type="hidden" name="ts" id="contactTs" value="" />
+
+        <div class="field">
+          <label for="contactName">Your name</label>
+          <input id="contactName" name="name" type="text" required maxlength="100" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="contactEmail">Email</label>
+          <input id="contactEmail" name="email" type="email" required maxlength="190" autocomplete="email" />
+        </div>
+        <div class="field">
+          <label for="contactSubject">Subject</label>
+          <input id="contactSubject" name="subject" type="text" maxlength="150" />
+        </div>
+        <div class="field">
+          <label for="contactMessage">Message</label>
+          <textarea id="contactMessage" name="message" rows="7" required maxlength="5000"></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary" id="contactSubmit">Send message</button>
+        <p class="contact-msg" id="contactMsg" role="status" aria-live="polite"></p>
+        <p class="contact-note">Your address is used only to reply to this message. No lists, no sharing.</p>
+      </form>
+
+      <aside class="card contact-aside">
+        <h2>What happens next</h2>
+        <ul class="contact-points">
+          <li>Messages go straight to our inbox over an authenticated mail server.</li>
+          <li>Expect a reply within one business day.</li>
+          <li>Include your WordPress and PHP versions if the question is technical.</li>
+          <li>For documentation shortcuts, try the <a href="/docs/">Docs</a> first.</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('contactForm');
+      var msg = document.getElementById('contactMsg');
+      var button = document.getElementById('contactSubmit');
+      var stamp = document.getElementById('contactTs');
+      if (!form || !msg || !button || !stamp) return;
+
+      // Time trap: the server ignores anything submitted faster than a few
+      // seconds, so a scripted post gets nowhere while a person is unaffected.
+      stamp.value = String(Math.floor(Date.now() / 1000));
+
+      function say(text, ok) {
+        msg.textContent = text;
+        msg.className = 'contact-msg ' + (ok ? 'is-ok' : 'is-error');
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        button.disabled = true;
+        button.textContent = 'Sending…';
+        say('', true);
+
+        fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' }
+        })
+          .then(function (response) {
+            return response.json().catch(function () {
+              return { ok: false, error: 'Unexpected response from the server.' };
+            });
+          })
+          .then(function (data) {
+            if (data && data.ok) {
+              say(data.message || 'Thanks — your message has been sent.', true);
+              form.reset();
+            } else {
+              say((data && data.error) || 'The message could not be sent.', false);
+            }
+          })
+          .catch(function () {
+            say('Network error — please try again.', false);
+          })
+          .finally(function () {
+            button.disabled = false;
+            button.textContent = 'Send message';
+            stamp.value = String(Math.floor(Date.now() / 1000));
+          });
+      });
+    })();
+  </script>
+</BaseLayout>
