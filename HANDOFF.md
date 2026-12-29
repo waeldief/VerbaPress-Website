@@ -91,15 +91,18 @@ folder, so they cannot be fetched over HTTP (verified: 404).
 - `verba.mwmworld.net` TXT `v=spf1 -all` (the host sends no mail).
 - `_dmarc.verba.mwmworld.net` TXT `v=DMARC1; p=reject; rua=mailto:web@mwmworld.com`.
 - `mwmworld.net` TXT `v=spf1 ip4:65.98.19.111 include:_spf.google.com ~all`.
-- DKIM for `mwmworld.com` was being configured in Google Admin at handoff.
+- DKIM for `mwmworld.com` is published in Google Admin —
+  `google._domainkey.mwmworld.com` resolves (`v=DKIM1; k=rsa; p=MIIB…`),
+  confirmed 2026-12-29.
 
 ## What is next
 
-1. **Verify DKIM for `mwmworld.com`** once the Google Admin TXT record is
-   published (`google._domainkey.mwmworld.com` should resolve). Until then
-   form mail passes SPF but is unsigned.
+1. **Confirm the form mail is DKIM-signed.** DKIM now resolves for
+   `google._domainkey.mwmworld.com`; send one message from `/contact/` and
+   check that the delivered copy shows `dkim=pass` and `dmarc=pass` in its
+   headers (Gmail: Show original).
 2. **Consider tightening DMARC on `mwmworld.com`** from `p=none` to
-   `p=quarantine` after a week of reports (it is `p=none` today).
+   `p=quarantine` once a week of reports shows only your own mail passing.
 3. **Re-run the site scan** (`red.run.cloud`) to confirm the five findings are
    closed on the current build.
 4. **Content pass**: the `/about/` page still has placeholder cards for the
