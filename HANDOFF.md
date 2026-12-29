@@ -80,6 +80,18 @@ folder, so they cannot be fetched over HTTP (verified: 404).
   (`?v=…`) because the host caches images for a month and a replaced file would
   otherwise keep showing the old copy behind Cloudflare.
 
+### Keeping search engines out (staging)
+Three layers, so an already-linked URL cannot land in an index:
+- `public/robots.txt` → `User-agent: *` / `Disallow: /` **and** `Disallow: /*`.
+- `X-Robots-Tag: noindex, nofollow, noarchive, nosnippet` on every response
+  (set in the live `.htaccess`), plus a `<meta name="robots">` tag in the page head.
+- Cloudflare's *Bot Preference Sync* also prepends its own block with
+  `Allow: /`, and a crawler resolves an allow/disallow tie in Allow's favour —
+  which is why the bare `Disallow: /` alone was not enough. `Disallow: /*` is
+  one character longer, so it wins. Verified with a robots.txt matcher against
+  the live file: `/`, `/contact/`, `/admin/`, `/docs/index.html` → DISALLOWED.
+- Turning sync off in the dashboard was not reachable; it is not required.
+
 ### Security headers (live `.htaccess`)
 - `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: DENY`,
   `Permissions-Policy`, `Content-Security-Policy` (Google Fonts, inline
@@ -103,8 +115,10 @@ folder, so they cannot be fetched over HTTP (verified: 404).
    headers (Gmail: Show original).
 2. **Consider tightening DMARC on `mwmworld.com`** from `p=none` to
    `p=quarantine` once a week of reports shows only your own mail passing.
-3. **Re-run the site scan** (`red.run.cloud`) to confirm the five findings are
-   closed on the current build.
+3. **Re-run the site scan** (`red.run.cloud`) to confirm every finding is
+   closed on the current build: X-Frame-Options, CSP, Permissions-Policy are
+   live; SPF and DMARC are on `verba.mwmworld.net`; the form mail needs a
+   delivered copy checked for `dkim=pass`.
 4. **Content pass**: the `/about/` page still has placeholder cards for the
    privacy policy, terms of use and licensing text; the docs link in the nav
    points at `/Docs/` which is the separate export.
@@ -113,6 +127,10 @@ folder, so they cannot be fetched over HTTP (verified: 404).
    keeps OAuth and mail settings apart.
 6. **If the repo flips back to private**: nothing to change in the CMS — it
    already requests `scope=repo`.
+7. **When the site goes public**: remove the `X-Robots-Tag` line and the
+   `<meta name="robots">` tag, and change `robots.txt` to `Allow: /`. Also
+   disable Cloudflare's Bot Preference Sync then, or the injected
+   `Allow: /` becomes the only rule that matters.
 
 ## Quick checks
 
